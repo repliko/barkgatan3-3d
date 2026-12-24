@@ -16,6 +16,11 @@
   .sub { font-size: 11px; color: #94a3b8; margin-bottom: 9px; }
   select { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #38bdf8; border-radius: 8px;
             padding: 8px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; outline: none; }
+  .roof-toggle { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #38bdf8; border-radius: 8px;
+                  padding: 8px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+                  transition: background 0.15s ease, border-color 0.15s ease; }
+  .roof-toggle:hover { background: #334155; }
+  .roof-toggle.active { background: #0284c7; border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 0 1px rgba(125,211,252,0.45); }
   .cams { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
   .cams button { flex: 1; min-width: 62px; background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3);
                   border-radius: 7px; padding: 6px 6px; font-size: 11px; cursor: pointer; }
@@ -37,6 +42,7 @@
   <h1>Barkgatan 3 — 3D & 1:1 AR (45° / 30° / 30° Bred 5m)</h1>
   <div class="sub">Vinstorp 35:45, Lomma · Jämför 45° (4,35 m), sömlös 30° (4,35 m) & 30° Bred (5,00 m)</div>
   <select id="sel"></select>
+  <button id="btn-roof" type="button" class="roof-toggle" aria-pressed="false" onclick="toggleRoof()">🏠 Tak av / Interiörvy</button>
   <a class="walk-link" href="walkthrough.html">🚶 Gå in i huset — Förstapersons Interiörvandring (3D PBR)</a>
   <a class="walk-link" href="plan2d.html" style="background:linear-gradient(135deg,#0284c7,#4f46e5);">📐 2D Plan &amp; Mätverktyg (CAD / Tomt / BYA)</a>
   <div class="cams">
@@ -60,10 +66,13 @@
 </model-viewer>
 
 <script>
-const MODELS = [{"id": "ext_west_45deg_flush", "title": "45,0° Sadeltak — Liv i nock (+5,13 m · 4,35×9,33 m)", "glb": "models/Barkgatan3_ext_west_45deg_flush.glb", "usdz": "models/Barkgatan3_ext_west_45deg_flush.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 40.59, "bya_main_total_m2": 208.34, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 235.13, "bya_total_incl_friggebod_m2": 249.13, "bya_margin_m2": 28.81, "bya_margin_incl_friggebod_m2": 14.81, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 5.125, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 3.32, "ext_west_nw_m": 3.37, "ext_north_nw_m": 2.98, "ext_north_ne_m": 3.03, "min_west_m": 3.32, "min_north_m": 2.98, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 4.15, "ridge_m": 5.125}, {"id": "ext_west_45deg_flush_cut", "title": "Interiör & Spa-planlösning (Utan tak · 4,35×9,33 m)", "glb": "models/Barkgatan3_ext_west_45deg_flush_cutaway.glb", "usdz": "models/Barkgatan3_ext_west_45deg_flush_cutaway.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 40.59, "bya_main_total_m2": 208.34, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 235.13, "bya_total_incl_friggebod_m2": 249.13, "bya_margin_m2": 28.81, "bya_margin_incl_friggebod_m2": 14.81, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 5.125, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 3.32, "ext_west_nw_m": 3.37, "ext_north_nw_m": 2.98, "ext_north_ne_m": 3.03, "min_west_m": 3.32, "min_north_m": 2.98, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 4.15, "ridge_m": 5.125}, {"id": "ext_west_30deg", "title": "30,0° Sadeltak 4,35 × 9,33 m — Sömlös takanslutning (+4,21 m)", "glb": "models/Barkgatan3_ext_west_30deg.glb", "usdz": "models/Barkgatan3_ext_west_30deg.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 40.59, "bya_main_total_m2": 208.34, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 235.13, "bya_total_incl_friggebod_m2": 249.13, "bya_margin_m2": 28.81, "bya_margin_incl_friggebod_m2": 14.81, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 4.206, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 3.32, "ext_west_nw_m": 3.37, "ext_north_nw_m": 2.98, "ext_north_ne_m": 3.03, "min_west_m": 3.32, "min_north_m": 2.98, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 3.41, "ridge_m": 4.206}, {"id": "ext_west_30deg_wide", "title": "30,0° Bred 5,00 × 9,33 m — Sömlöst tak & Sid-vid-sid tvätt (+4,39 m)", "glb": "models/Barkgatan3_ext_west_30deg_wide.glb", "usdz": "models/Barkgatan3_ext_west_30deg_wide.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 46.65, "bya_main_total_m2": 214.41, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 241.2, "bya_total_incl_friggebod_m2": 255.2, "bya_margin_m2": 22.74, "bya_margin_incl_friggebod_m2": 8.74, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 4.393, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 2.67, "ext_west_nw_m": 2.72, "ext_north_nw_m": 2.97, "ext_north_ne_m": 3.03, "min_west_m": 2.67, "min_north_m": 2.97, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 3.59, "ridge_m": 4.393}, {"id": "none", "title": "Befintligt hus (Utan tillbyggnad)", "glb": "models/Barkgatan3_none.glb", "usdz": "models/Barkgatan3_none.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 0.0, "bya_main_total_m2": 167.76, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 194.55, "bya_total_incl_friggebod_m2": 208.55, "bya_margin_m2": 69.39, "bya_margin_incl_friggebod_m2": 55.39, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": null, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24}}, "enabled": false, "vault_m": null, "ridge_m": 5.124}];
+const MODELS = [{"id": "ext_west_45deg_flush", "title": "45,0° Sadeltak — Liv i nock (+5,13 m · 4,35×9,33 m)", "glb": "models/Barkgatan3_ext_west_45deg_flush.glb", "usdz": "models/Barkgatan3_ext_west_45deg_flush.usdz", "glb_cutaway": "models/Barkgatan3_ext_west_45deg_flush_cutaway.glb", "usdz_cutaway": "models/Barkgatan3_ext_west_45deg_flush_cutaway.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 40.59, "bya_main_total_m2": 208.34, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 235.13, "bya_total_incl_friggebod_m2": 249.13, "bya_margin_m2": 28.81, "bya_margin_incl_friggebod_m2": 14.81, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 5.125, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 3.32, "ext_west_nw_m": 3.37, "ext_north_nw_m": 2.98, "ext_north_ne_m": 3.03, "min_west_m": 3.32, "min_north_m": 2.98, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 4.15, "ridge_m": 5.125}, {"id": "ext_west_30deg", "title": "30,0° Sadeltak 4,35 × 9,33 m — Sömlös takanslutning (+4,21 m)", "glb": "models/Barkgatan3_ext_west_30deg.glb", "usdz": "models/Barkgatan3_ext_west_30deg.usdz", "glb_cutaway": "models/Barkgatan3_ext_west_30deg_cutaway.glb", "usdz_cutaway": "models/Barkgatan3_ext_west_30deg_cutaway.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 40.59, "bya_main_total_m2": 208.34, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 235.13, "bya_total_incl_friggebod_m2": 249.13, "bya_margin_m2": 28.81, "bya_margin_incl_friggebod_m2": 14.81, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 4.206, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 3.32, "ext_west_nw_m": 3.37, "ext_north_nw_m": 2.98, "ext_north_ne_m": 3.03, "min_west_m": 3.32, "min_north_m": 2.98, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 3.41, "ridge_m": 4.206}, {"id": "ext_west_30deg_wide", "title": "30,0° Bred 5,00 × 9,33 m — Sömlöst tak & Sid-vid-sid tvätt (+4,39 m)", "glb": "models/Barkgatan3_ext_west_30deg_wide.glb", "usdz": "models/Barkgatan3_ext_west_30deg_wide.usdz", "glb_cutaway": "models/Barkgatan3_ext_west_30deg_wide_cutaway.glb", "usdz_cutaway": "models/Barkgatan3_ext_west_30deg_wide_cutaway.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 46.65, "bya_main_total_m2": 214.41, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 241.2, "bya_total_incl_friggebod_m2": 255.2, "bya_margin_m2": 22.74, "bya_margin_incl_friggebod_m2": 8.74, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": 4.393, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24, "ext_west_sw_m": 2.67, "ext_west_nw_m": 2.72, "ext_north_nw_m": 2.97, "ext_north_ne_m": 3.03, "min_west_m": 2.67, "min_north_m": 2.97, "requires_neighbor_consent": true, "requires_ei_fire_wall": true}}, "enabled": true, "vault_m": 3.59, "ridge_m": 4.393}, {"id": "none", "title": "Befintligt hus (Utan tillbyggnad)", "glb": "models/Barkgatan3_none.glb", "usdz": "models/Barkgatan3_none.usdz", "glb_cutaway": "models/Barkgatan3_none_cutaway.glb", "usdz_cutaway": "models/Barkgatan3_none_cutaway.usdz", "compliance": {"lot_area_m2": 791.81, "max_bya_m2": 263.94, "bya_existing_m2": 167.76, "bya_extension_m2": 0.0, "bya_main_total_m2": 167.76, "bya_vaxthus_m2": 14.56, "bya_bod_m2": 4.83, "bya_cykelbod_m2": 7.4, "bya_outbuildings_counted_m2": 26.79, "bya_friggebod_exempt_m2": 14.0, "bya_total_m2": 194.55, "bya_total_incl_friggebod_m2": 208.55, "bya_margin_m2": 69.39, "bya_margin_incl_friggebod_m2": 55.39, "byggnadshojd_m": 2.95, "max_byggnadshojd_m": 3.8, "ridge_1957_ground_m": 5.124, "ridge_ext_ground_m": null, "setbacks": {"B1_existing_sw_m": 7.67, "B1_existing_nw_m": 7.71, "B2_existing_nw_m": 4.83, "B2_existing_ne_m": 5.02, "east_gap_ne_m": 0.24}}, "enabled": false, "vault_m": null, "ridge_m": 5.124}];
 const sel = document.getElementById('sel');
 const mv = document.getElementById('mv');
 const stats = document.getElementById('stats');
+const btnRoof = document.getElementById('btn-roof');
+let roofOff = false;
+let currentGlb = mv.getAttribute('src') || '';
 
 MODELS.forEach((m, i) => {
   const o = document.createElement('option');
@@ -81,14 +90,42 @@ function renderStats(m) {
   `;
 }
 
-sel.onchange = () => {
-  const m = MODELS[sel.value];
-  mv.src = m.glb;
-  mv.setAttribute('ios-src', m.usdz);
+function updateRoofButton() {
+  btnRoof.classList.toggle('active', roofOff);
+  btnRoof.setAttribute('aria-pressed', String(roofOff));
+  btnRoof.textContent = roofOff ? '🏠 Tak av / Interiörvy · PÅ (Visa tak)' : '🏠 Tak av / Interiörvy';
+}
+
+function applyModel(m, preserveOrbit = true) {
+  if (preserveOrbit && typeof mv.getCameraOrbit === 'function') {
+    const o = mv.getCameraOrbit();
+    if (o && Number.isFinite(o.theta) && Number.isFinite(o.phi) && Number.isFinite(o.radius) && o.radius > 0.1) {
+      mv.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius}m`;
+    }
+  }
+  const useCut = roofOff && Boolean(m.glb_cutaway);
+  const nextGlb = useCut ? m.glb_cutaway : m.glb;
+  const nextUsdz = useCut ? (m.usdz_cutaway || m.usdz) : m.usdz;
+  if (currentGlb !== nextGlb) {
+    currentGlb = nextGlb;
+    mv.src = nextGlb;
+    mv.setAttribute('src', nextGlb);
+  }
+  mv.setAttribute('ios-src', nextUsdz);
   renderStats(m);
+  updateRoofButton();
+}
+
+window.toggleRoof = () => {
+  roofOff = !roofOff;
+  applyModel(MODELS[sel.value] || MODELS[0], true);
+};
+
+sel.onchange = () => {
+  applyModel(MODELS[sel.value] || MODELS[0], true);
 };
 window.cam = (orbit) => { mv.cameraOrbit = orbit; };
-renderStats(MODELS[0]);
+applyModel(MODELS[0], false);
 </script>
 </body>
 </html>
