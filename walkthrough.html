@@ -400,27 +400,34 @@ function addHouseBox(parent, x1, y1, z1, x2, y2, z2, mat, castShadow = true, rec
 const root = new THREE.Group();
 scene.add(root);
 
-// 1. Outdoor Garden, Lawn, SW Deck, Matte-Black Pergola & Bamboo
+// 1. Outdoor Garden, Lawn, SW Deck, Matte-Black Pergola (to West Lot Hedge) & Boundary Foliage
+const PERGOLA_X1 = -7.396;
+const PERGOLA_X2 = 0.000;
+const PERGOLA_Y1 = -3.600;
+const PERGOLA_Y2 = -0.550;
+const PERGOLA_H = 2.380;
+const PERGOLA_POST_XS = [-7.396, -4.967, -2.539, -0.11];
+const PERGOLA_RAFTER_XS = [-7.396, -6.937, -6.478, -6.019, -5.559, -5.1, -4.641, -4.182, -3.723, -3.264, -2.805, -2.346, -1.886, -1.427, -0.968, -0.509, -0.05];
 const matLawn = new THREE.MeshStandardMaterial({ color: 0x7ea35c, roughness: 0.95 });
 addHouseBox(root, -18, -24, -0.32, 22, 18, -0.30, matLawn, false, true);
 const matDeck = createOakFloorPBR(4, 4);
-addHouseBox(root, -4.55, -3.70, -0.16, 6.80, 0.00, -0.04, matDeck, false, true);
-for (const px of [-4.50, -2.28, -0.12]) {
-  addHouseBox(root, px, -3.58, -0.30, px + 0.10, -3.48, 2.30, matBlackMetal);
-  if (px < -0.2) addHouseBox(root, px, -0.65, -0.30, px + 0.10, -0.55, 2.30, matBlackMetal);
+addHouseBox(root, PERGOLA_X1 - 0.05, PERGOLA_Y1 - 0.10, -0.16, 6.80, 0.00, -0.04, matDeck, false, true);
+for (const px of PERGOLA_POST_XS) {
+  addHouseBox(root, px, PERGOLA_Y1, -0.30, px + 0.11, PERGOLA_Y1 + 0.11, PERGOLA_H - 0.14, matBlackMetal);
+  addHouseBox(root, px, PERGOLA_Y2 - 0.11, -0.30, px + 0.11, PERGOLA_Y2, PERGOLA_H - 0.14, matBlackMetal);
 }
-addHouseBox(root, -4.55, -3.56, 2.22, 0.00, -3.48, 2.36, matBlackMetal);
-addHouseBox(root, -4.55, -0.64, 2.22, 0.00, -0.56, 2.36, matBlackMetal);
-for (let i = 0; i < 10; i++) {
-  const rx = -4.50 + i * (4.45 / 9);
-  addHouseBox(root, rx, -3.70, 2.35, rx + 0.05, -0.48, 2.45, matBlackMetal);
+addHouseBox(root, PERGOLA_X1, PERGOLA_Y1 + 0.01, PERGOLA_H - 0.18, PERGOLA_X2, PERGOLA_Y1 + 0.09, PERGOLA_H - 0.02, matBlackMetal);
+addHouseBox(root, PERGOLA_X1, PERGOLA_Y2 - 0.09, PERGOLA_H - 0.18, PERGOLA_X2, PERGOLA_Y2 - 0.01, PERGOLA_H - 0.02, matBlackMetal);
+for (const rx of PERGOLA_RAFTER_XS) {
+  addHouseBox(root, rx, PERGOLA_Y1 - 0.15, PERGOLA_H - 0.04, rx + 0.05, PERGOLA_Y2 + 0.04, PERGOLA_H + 0.08, matBlackMetal);
 }
 const matFoliage = new THREE.MeshStandardMaterial({ color: 0x4d7c3f, roughness: 0.8 });
-for (let b = 0; b < 14; b++) {
-  const bx = -4.75 + (b % 4) * 0.22, by = -3.3 + Math.floor(b / 4) * 0.55;
-  addHouseBox(root, bx, by, -0.25, bx + 0.04, by + 0.04, 1.85 + (b % 3) * 0.25, matFoliage);
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), matFoliage);
-  crown.position.set(bx, 1.75 + (b % 3) * 0.2, -by);
+// West property boundary hedge right outside PERGOLA_X1 (~X = -7.65 m)
+for (let b = 0; b < 18; b++) {
+  const bx = PERGOLA_X1 - 0.30 + (b % 3) * 0.10, by = PERGOLA_Y1 - 0.20 + Math.floor(b / 3) * 0.72;
+  addHouseBox(root, bx, by, -0.25, bx + 0.06, by + 0.06, 1.85 + (b % 3) * 0.20, matFoliage);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), matFoliage);
+  crown.position.set(bx, 1.75 + (b % 3) * 0.18, -by);
   root.add(crown);
 }
 // Soft green garden hedge / foliage visible outside the North 180x50 cm bathroom clerestory window (at distance)
@@ -950,10 +957,11 @@ const STATIC_COLLIDERS = [
   // South wall piers + fixed W slider pane (-3.62..-2.57) + E dreh-kipp spandrel (-1.52..0.00); clear slider opening = -2.57..-1.52 (1.05 m!)
   { x1: -4.60, y1: -0.05, x2: -2.57, y2: YS_IN, tag: 'ext_south_w' },
   { x1: -1.52, y1: -0.05, x2: 0.00,  y2: YS_IN, tag: 'ext_south_e' },
-  // Outdoor Pergola Terrace Perimeter Guard
-  { x1: -4.85, y1: -3.85, x2: -4.48, y2: 0.05,  tag: 'pergola_w' },
-  { x1: -4.85, y1: -3.85, x2: 0.45,  y2: -3.48, tag: 'pergola_s' },
-  { x1: 0.12,  y1: -3.85, x2: 0.45,  y2: 0.00,  tag: 'pergola_e' },
+  // Outdoor Pergola Terrace Perimeter Guard (matches resolved pergola bounds to west boundary hedge)
+  { x1: PERGOLA_X1 - 0.35, y1: PERGOLA_Y1 - 0.25, x2: PERGOLA_X1 + 0.08, y2: 0.15,             tag: 'pergola_w' },
+  { x1: PERGOLA_X1 - 0.35, y1: PERGOLA_Y1 - 0.25, x2: 0.45,              y2: PERGOLA_Y1 + 0.12, tag: 'pergola_s' },
+  { x1: 0.12,              y1: PERGOLA_Y1 - 0.25, x2: 0.45,              y2: 0.00,              tag: 'pergola_e' },
+  { x1: PERGOLA_X1 - 0.35, y1: -0.05,             x2: -4.35,             y2: 0.35,              tag: 'pergola_n_w' },
 
   // 2. Preserved 1957 Red-Brick Wall (X=0.00..0.25, doorway Y=3.35..4.35 = 1.00 m clear)
   { x1: 0.00, y1: -0.05, x2: 0.25, y2: 3.35, tag: 'brick_s' },
@@ -1065,8 +1073,8 @@ for (const [vid, vpObj] of Object.entries(VIEWPOINTS)) {
 let posHX = -2.20, posHY = 0.85, camYaw = -0.95, camPitch = 0.12;
 
 function resolveCircleAABBs() {
-  posHX = Math.max(isWideMode ? -4.85 : -4.52, Math.min(4.82, posHX));
-  posHY = Math.max(-3.52, Math.min(8.92, posHY));
+  posHX = Math.max(PERGOLA_X1 + 0.05, Math.min(4.82, posHX));
+  posHY = Math.max(PERGOLA_Y1 + 0.08, Math.min(8.92, posHY));
   const colliders = getActiveColliders();
   for (let iter = 0; iter < 5; iter++) {
     for (const b of colliders) {
