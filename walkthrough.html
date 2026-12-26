@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>Barkgatan 3 — Förstapersons Interiörvandring (365mm Ytong · Överljus Spa · Dual AC)</title>
+<title>Barkgatan 3 — Förstapersons Interiörvandring (30° Flush-Nord + Sydgård · 5,00×10,03 m)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; user-select: none; }
   body { overflow: hidden; background: #0f172a; color: #f8fafc; touch-action: none; }
@@ -11,7 +11,6 @@
   canvas { display: block; width: 100%; height: 100%; cursor: grab; }
   canvas:active { cursor: grabbing; }
 
-  /* Left Control HUD */
   #hud {
     position: fixed; top: 12px; left: 12px; width: 334px; max-height: calc(100dvh - 24px); overflow-y: auto;
     background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.28);
@@ -54,7 +53,6 @@
   button.ctrl.stop-btn:hover { background: #881337; }
   button.door-btn.open { background: #065f46; border-color: #34d399; color: #ecfdf5; font-weight: 600; }
 
-  /* Room & Pose Pill */
   #room-pill {
     position: fixed; top: 12px; right: 12px; background: rgba(15,23,42,0.85); backdrop-filter: blur(8px);
     border: 1px solid rgba(148,163,184,0.28); border-radius: 999px; padding: 7px 14px; font-size: 12px;
@@ -62,7 +60,6 @@
   }
   #room-pill b { color: #4ade80; }
 
-  /* On-Screen Mobile / Tablet Walk Pad */
   #walk-pad {
     position: fixed; bottom: 16px; right: 16px; display: grid; grid-template-columns: repeat(3, 46px);
     grid-template-rows: repeat(2, 44px); gap: 5px; z-index: 20;
@@ -100,22 +97,12 @@
     <h1>Barkgatan 3 — Interiörvandring</h1>
     <button class="hide-btn" onclick="toggleHud(true); this.blur();" title="Dölj panel">✕ Dölj</button>
   </div>
-  <div class="sub">365 mm Ytong (4,35 / 5,00 m) · 1957 röd tegelvägg · BBV kaklad kommodvägg · Överljus N · Dual AC</div>
+  <div class="sub">30,0° Flush-Nord + Sydgård (5,00×10,03 m) · Befintlig bärande träregelstomme (1957) — yttertegel borttaget, ny akustik-/våtrumsskiva · 365 mm hörnretur</div>
   <a class="back-link" href="index.html">← Tillbaka till Utvändig 3D & 1:1 Trädgårds-AR</a>
   <a class="back-link" href="plan2d.html">📐 2D Plan &amp; Mätverktyg</a>
 
   <div class="sec">
-    <div class="stitle">1. Tak- & Breddval i Sovrum/Spa (Live-växling)</div>
-    <div class="seg-col" id="ceil-btns">
-      <button class="ctrl active" data-c="open45" onclick="setCeiling('open45'); this.blur();">45,0° Öppen Limtränock (~4,15 m · 4,35 m)</button>
-      <button class="ctrl" data-c="scis45" onclick="setCeiling('scis45'); this.blur();">45,0° Saxtakstol (~3,50 m · 4,35 m)</button>
-      <button class="ctrl" data-c="open30" onclick="setCeiling('open30'); this.blur();">30,0° Öppen Limtränock (~3,41 m · 4,35 m)</button>
-      <button class="ctrl" data-c="open30wide" onclick="setCeiling('open30wide'); this.blur();">30,0° Bred 5,00 m (~3,59 m nock · Sid-vid-sid tvätt)</button>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="stitle">2. Ljusläge (Skåne Dagsljus vs. E-101 Kväll)</div>
+    <div class="stitle">1. Ljusläge (Skåne Dagsljus vs. E-101 Kväll)</div>
     <div class="seg-row">
       <button class="ctrl center active" id="btn-day" onclick="setLighting('day'); this.blur();">☀️ Dagsljus</button>
       <button class="ctrl center" id="btn-eve" onclick="setLighting('evening'); this.blur();">🌙 Kvällsmys (E-101)</button>
@@ -123,27 +110,26 @@
   </div>
 
   <div class="sec">
-    <div class="stitle">3. Interaktiva Dörrar (Klicka för Öppna / Stäng)</div>
+    <div class="stitle">2. Interaktiva Dörrar (Klicka för Öppna / Stäng)</div>
     <div class="seg-col">
-      <button class="ctrl door-btn open" id="btn-d-bed" onclick="toggleDoor('bed'); this.blur();">🚪 Sovrumsdörr 9M: Öppen</button>
-      <button class="ctrl door-btn open" id="btn-d-bath" onclick="toggleDoor('bath'); this.blur();">🚪 Badrum Skjutdörr 9M (Väst): Öppen</button>
-      <button class="ctrl door-btn" id="btn-d-laun" onclick="toggleDoor('laundry'); this.blur();">🧺 Vikdörrar Tvätt (TS + TM/TT + Vask): Stängd</button>
+      <button class="ctrl door-btn open" id="btn-d-bed" onclick="toggleDoor('bed'); this.blur();">🚪 Sovrumsdörr 9M (Akustik): Öppen</button>
+      <button class="ctrl door-btn open" id="btn-d-bath" onclick="toggleDoor('bath'); this.blur();">🚪 Pure Spa Skjutdörr 9M (Väst): Öppen</button>
+      <button class="ctrl door-btn open" id="btn-d-laun" onclick="toggleDoor('laundry'); this.blur();">🧺 Tvättstugedörr 8M: Öppen</button>
       <button class="ctrl door-btn" id="btn-d-patio" onclick="toggleDoor('patio'); this.blur();">🌿 Lyft-Skjutdörr Syd (2,10 m): Stängd</button>
     </div>
   </div>
 
   <div class="sec">
-    <div class="stitle">4. Snabbval — Vyplatser (1,65 m Ögonhöjd)</div>
+    <div class="stitle">3. Snabbval — Vyplatser (1,65 m Ögonhöjd)</div>
     <div class="tp-grid">
-      <button class="ctrl" onclick="teleport('bedside'); this.blur();">1. Master — Mot säng</button>
-      <button class="ctrl" onclick="teleport('brick'); this.blur();">2. Mot 1957 tegelvägg</button>
-      <button class="ctrl" onclick="teleport('pergola'); this.blur();">3. Ut mot pergola (2,1m)</button>
-      <button class="ctrl" onclick="teleport('sluss'); this.blur();">4. Sluss / Passage</button>
-      <button class="ctrl span2" onclick="teleport('spa_entry'); this.blur();">5. Spa — Clerestory & Entry (Överljus 18×5 & Kommod)</button>
-      <button class="ctrl" onclick="teleport('spa_center'); this.blur();">6. Spa — Mitt (Ø2000)</button>
-      <button class="ctrl" onclick="teleport('spa_tub'); this.blur();">7. Badkar & Regndusch</button>
-      <button class="ctrl" onclick="teleport('laundry'); this.blur();">8. Vikdörrstvätt & TS</button>
-      <button class="ctrl" onclick="teleport('corridor'); this.blur();">9. Korridor & AC-2</button>
+      <button class="ctrl" onclick="teleport('master_bed'); this.blur();">1. Master — Mot säng</button>
+      <button class="ctrl" onclick="teleport('master_east'); this.blur();">2. Östvägg & Gårdsfönster</button>
+      <button class="ctrl" onclick="teleport('master_south'); this.blur();">3. Sydparti & Trädäck</button>
+      <button class="ctrl" onclick="teleport('sluss'); this.blur();">4. Sluss (2,2 m²)</button>
+      <button class="ctrl" onclick="teleport('laundry'); this.blur();">5. Tvättstuga (7,0 m²)</button>
+      <button class="ctrl" onclick="teleport('spa_entry'); this.blur();">6. Pure Spa — Kommod</button>
+      <button class="ctrl" onclick="teleport('spa_tub'); this.blur();">7. Badkar 18×12 & Dusch</button>
+      <button class="ctrl" onclick="teleport('corridor'); this.blur();">8. Korridor & AC-2</button>
     </div>
     <button class="ctrl stop-btn" style="width:100%;" onclick="stopAndReset(); this.blur();">⏹ Stopp / Återställ Rörelse (R)</button>
   </div>
@@ -169,17 +155,17 @@ window.toggleHud = (hide) => {
 };
 
 // ---------------------------------------------------------------------------
-// Coordinate Mapping: House (X=East, Y=North, Z=Up above FFL)
-// -> Three.js Y-up: (x = X, y = Z, z = -Y)
-// 365 mm Monolithic Ytong Shell Clear Faces:
-//   X_west_in = -3.985, Y_south_in = 0.365, Y_north_in = 8.965, X_east_protrusion_in = -0.365
+// Coordinate Mapping: House (X=East, Y=North, Z=Up above FFL) -> Three.js (x=X, y=Z, z=-Y)
+// ext_west_30deg_south (5.00 x 10.03 m):
+//   X_W = -4.635, Y_S = -2.135, Y_N = 7.165, X_E_MAIN = +0.10 (1957 timber frame), X_E_SOUTH = -0.365
 // ---------------------------------------------------------------------------
 const EYE_Y = 1.65;
 const PLAYER_R = 0.24;
-const XW_IN = -3.985;
-const YS_IN = 0.365;
-const YN_IN = 8.965;
-const XE_PROT_IN = -0.365;
+const XW_IN = -4.635;
+const YS_IN = -2.135;
+const YN_IN = 7.165;
+const XE_MAIN = 0.10;
+const XE_SOUTH = -0.365;
 
 const vp = document.getElementById('vp');
 const scene = new THREE.Scene();
@@ -198,15 +184,11 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.06;
 vp.appendChild(renderer.domElement);
 
-// ---------------------------------------------------------------------------
-// Procedural High-Resolution HTML5 Canvas PBR Textures (Zero External Assets!)
-// ---------------------------------------------------------------------------
 function makeCanvas(w, h) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   return c;
 }
-
 function finishTex(canvas, repX, repY, isSRGB = true) {
   const t = new THREE.CanvasTexture(canvas);
   t.wrapS = THREE.RepeatWrapping;
@@ -217,65 +199,15 @@ function finishTex(canvas, repX, repY, isSRGB = true) {
   return t;
 }
 
-// 1. Authentic 1957 Skåne Red-Brick Running-Bond Texture
-function createBrickPBR(repX, repY) {
-  const W = 1024, H = 1024;
-  const alb = makeCanvas(W, H), bmp = makeCanvas(W, H);
-  const ca = alb.getContext('2d'), cb = bmp.getContext('2d');
-
-  ca.fillStyle = '#cfc5b4'; ca.fillRect(0, 0, W, H);
-  cb.fillStyle = '#262626'; cb.fillRect(0, 0, W, H);
-
-  const rows = 16, cols = 4;
-  const bh = H / rows, bw = W / cols;
-  const mortar = 10;
-  let seed = 1957;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
-  for (let r = 0; r < rows; r++) {
-    const off = (r % 2) * (bw * 0.5);
-    for (let c = -1; c <= cols; c++) {
-      const x = c * bw + off + mortar * 0.5;
-      const y = r * bh + mortar * 0.5;
-      const w = bw - mortar, h = bh - mortar;
-      const v = rnd();
-      const R = Math.floor(152 + v * 42 - (rnd() > 0.84 ? 28 : 0));
-      const G = Math.floor(62 + v * 24);
-      const B = Math.floor(42 + v * 16);
-      ca.fillStyle = `rgb(${R},${G},${B})`;
-      ca.fillRect(x, y, w, h);
-
-      for (let k = 0; k < 26; k++) {
-        const sx = x + rnd() * w, sy = y + rnd() * h;
-        ca.fillStyle = rnd() > 0.5 ? 'rgba(40,15,10,0.12)' : 'rgba(235,185,145,0.09)';
-        ca.fillRect(sx, sy, 6 + rnd() * 14, 3 + rnd() * 6);
-      }
-      cb.fillStyle = `rgb(${195 + Math.floor(rnd() * 45)},${195 + Math.floor(rnd() * 45)},${195 + Math.floor(rnd() * 45)})`;
-      cb.fillRect(x + 1, y + 1, w - 2, h - 2);
-    }
-  }
-  return new THREE.MeshStandardMaterial({
-    map: finishTex(alb, repX, repY, true),
-    bumpMap: finishTex(bmp, repX, repY, false),
-    bumpScale: 0.018,
-    roughness: 0.86,
-    metalness: 0.02,
-  });
-}
-
-// 2. Wide-Plank Matte Nordic Oak Flooring
 function createOakFloorPBR(repX, repY) {
   const W = 1024, H = 1024;
   const alb = makeCanvas(W, H), bmp = makeCanvas(W, H);
   const ca = alb.getContext('2d'), cb = bmp.getContext('2d');
   ca.fillStyle = '#c9a97e'; ca.fillRect(0, 0, W, H);
   cb.fillStyle = '#b0b0b0'; cb.fillRect(0, 0, W, H);
-
-  const planks = 6;
-  const pw = W / planks;
+  const planks = 6, pw = W / planks;
   let seed = 4201;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
   for (let p = 0; p < planks; p++) {
     const x0 = p * pw;
     const joints = [0, Math.floor((0.28 + rnd() * 0.45) * H), H];
@@ -290,34 +222,27 @@ function createOakFloorPBR(repX, repY) {
         ca.fillRect(gx, y0 + 2, 1.5 + rnd() * 2.5, yh - 4);
       }
       ca.fillStyle = 'rgba(92,66,40,0.45)';
-      ca.fillRect(x0, y0, 2, yh);
-      ca.fillRect(x0, y0, pw, 2);
+      ca.fillRect(x0, y0, 2, yh); ca.fillRect(x0, y0, pw, 2);
       cb.fillStyle = '#383838';
-      cb.fillRect(x0, y0, 2, yh);
-      cb.fillRect(x0, y0, pw, 2);
+      cb.fillRect(x0, y0, 2, yh); cb.fillRect(x0, y0, pw, 2);
     }
   }
   return new THREE.MeshStandardMaterial({
     map: finishTex(alb, repX, repY, true),
     bumpMap: finishTex(bmp, repX, repY, false),
-    bumpScale: 0.005,
-    roughness: 0.58,
-    metalness: 0.03,
+    bumpScale: 0.005, roughness: 0.58, metalness: 0.03,
   });
 }
 
-// 3. Large-Format 60x60 cm Warm Gotland Limestone Tile
 function createLimestoneTilePBR(repX, repY) {
   const W = 1024, H = 1024;
   const alb = makeCanvas(W, H), bmp = makeCanvas(W, H);
   const ca = alb.getContext('2d'), cb = bmp.getContext('2d');
   ca.fillStyle = '#bfb8ac'; ca.fillRect(0, 0, W, H);
   cb.fillStyle = '#303030'; cb.fillRect(0, 0, W, H);
-
   const grid = 4, ts = W / grid, grout = 5;
   let seed = 8811;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
   for (let gy = 0; gy < grid; gy++) {
     for (let gx = 0; gx < grid; gx++) {
       const x = gx * ts + grout * 0.5, y = gy * ts + grout * 0.5, s = ts - grout;
@@ -326,24 +251,18 @@ function createLimestoneTilePBR(repX, repY) {
       ca.fillRect(x, y, s, s);
       for (let m = 0; m < 60; m++) {
         ca.fillStyle = rnd() > 0.5 ? 'rgba(165,156,142,0.12)' : 'rgba(242,238,230,0.14)';
-        ca.beginPath();
-        ca.arc(x + rnd() * s, y + rnd() * s, 4 + rnd() * 18, 0, Math.PI * 2);
-        ca.fill();
+        ca.beginPath(); ca.arc(x + rnd() * s, y + rnd() * s, 4 + rnd() * 18, 0, Math.PI * 2); ca.fill();
       }
-      cb.fillStyle = '#d8d8d8';
-      cb.fillRect(x, y, s, s);
+      cb.fillStyle = '#d8d8d8'; cb.fillRect(x, y, s, s);
     }
   }
   return new THREE.MeshStandardMaterial({
     map: finishTex(alb, repX, repY, true),
     bumpMap: finishTex(bmp, repX, repY, false),
-    bumpScale: 0.004,
-    roughness: 0.52,
-    metalness: 0.04,
+    bumpScale: 0.004, roughness: 0.52, metalness: 0.04,
   });
 }
 
-// 4. Linen / Bouclé Textile
 function createFabricPBR(hexBase, hexWeave) {
   const W = 512, H = 512, c = makeCanvas(W, H), ctx = c.getContext('2d');
   ctx.fillStyle = hexBase; ctx.fillRect(0, 0, W, H);
@@ -353,17 +272,16 @@ function createFabricPBR(hexBase, hexWeave) {
   return new THREE.MeshStandardMaterial({
     map: finishTex(c, 6, 6, true),
     bumpMap: finishTex(c, 6, 6, false),
-    bumpScale: 0.004,
-    roughness: 0.92,
+    bumpScale: 0.004, roughness: 0.92,
   });
 }
 
 const matPlaster = new THREE.MeshStandardMaterial({ color: 0xf5f2ea, roughness: 0.88, side: THREE.DoubleSide });
+const matAcousticWall = new THREE.MeshStandardMaterial({ color: 0xeee9df, roughness: 0.86, side: THREE.DoubleSide });
 const matCeiling = new THREE.MeshStandardMaterial({ color: 0xfaf9f5, roughness: 0.90, side: THREE.DoubleSide });
-const matOakFloor = createOakFloorPBR(2.4, 2.8);
+const matOakFloor = createOakFloorPBR(2.6, 3.0);
 const matOakJoinery = createOakFloorPBR(1.2, 1.2);
 const matSageJoinery = new THREE.MeshStandardMaterial({ color: 0xcbd5cb, roughness: 0.68, metalness: 0.04 });
-const matLaundryDoor = new THREE.MeshStandardMaterial({ color: 0xded9cf, roughness: 0.62, metalness: 0.04 });
 const matCeramic = new THREE.MeshStandardMaterial({ color: 0xfbfcfd, roughness: 0.16, metalness: 0.05 });
 const matAppliance = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.26, metalness: 0.10 });
 const matBrass = new THREE.MeshStandardMaterial({ color: 0xc8a45d, roughness: 0.26, metalness: 0.82 });
@@ -382,6 +300,9 @@ const matInsectMesh = new THREE.MeshBasicMaterial({
 const matLinenDuvet = createFabricPBR('#ece7dc', 'rgba(180,170,154,0.18)');
 const matHeadboard = createFabricPBR('#cfc5b4', 'rgba(135,124,108,0.22)');
 const matRug = createFabricPBR('#ddd5c7', 'rgba(150,138,120,0.24)');
+const matEmissiveWarm = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffb454, emissiveIntensity: 0.4, roughness: 0.3 });
+const matWallTile = createLimestoneTilePBR(2.0, 1.2);
+const matSpaFloor = createLimestoneTilePBR(2.2, 2.2);
 
 function addHouseBox(parent, x1, y1, z1, x2, y2, z2, mat, castShadow = true, receiveShadow = true) {
   const dx = x2 - x1, dy = z2 - z1, dz = y2 - y1;
@@ -394,127 +315,90 @@ function addHouseBox(parent, x1, y1, z1, x2, y2, z2, mat, castShadow = true, rec
   return m;
 }
 
-// ---------------------------------------------------------------------------
-// Build Full Interior & Outdoor Context Scene (365 mm Monolithic Ytong Shell)
-// ---------------------------------------------------------------------------
 const root = new THREE.Group();
 scene.add(root);
 
-// 1. Outdoor Garden, Lawn, SW Deck, Matte-Black Pergola (to West Lot Hedge) & Boundary Foliage
-const PERGOLA_X1 = -7.396;
-const PERGOLA_X2 = 0.000;
-const PERGOLA_Y1 = -3.600;
-const PERGOLA_Y2 = -0.550;
-const PERGOLA_H = 2.380;
-const PERGOLA_POST_XS = [-7.396, -4.967, -2.539, -0.11];
-const PERGOLA_RAFTER_XS = [-7.396, -6.937, -6.478, -6.019, -5.559, -5.1, -4.641, -4.182, -3.723, -3.264, -2.805, -2.346, -1.886, -1.427, -0.968, -0.509, -0.05];
+// 1. Outdoor Garden, SW Wooden Deck (trimmed cleanly at X >= 0.00 — NO pergola clipping!) & Hedges
 const matLawn = new THREE.MeshStandardMaterial({ color: 0x7ea35c, roughness: 0.95 });
 addHouseBox(root, -18, -24, -0.32, 22, 18, -0.30, matLawn, false, true);
 const matDeck = createOakFloorPBR(4, 4);
-addHouseBox(root, PERGOLA_X1 - 0.05, PERGOLA_Y1 - 0.10, -0.16, 6.80, 0.00, -0.04, matDeck, false, true);
-for (const px of PERGOLA_POST_XS) {
-  addHouseBox(root, px, PERGOLA_Y1, -0.30, px + 0.11, PERGOLA_Y1 + 0.11, PERGOLA_H - 0.14, matBlackMetal);
-  addHouseBox(root, px, PERGOLA_Y2 - 0.11, -0.30, px + 0.11, PERGOLA_Y2, PERGOLA_H - 0.14, matBlackMetal);
-}
-addHouseBox(root, PERGOLA_X1, PERGOLA_Y1 + 0.01, PERGOLA_H - 0.18, PERGOLA_X2, PERGOLA_Y1 + 0.09, PERGOLA_H - 0.02, matBlackMetal);
-addHouseBox(root, PERGOLA_X1, PERGOLA_Y2 - 0.09, PERGOLA_H - 0.18, PERGOLA_X2, PERGOLA_Y2 - 0.01, PERGOLA_H - 0.02, matBlackMetal);
-for (const rx of PERGOLA_RAFTER_XS) {
-  addHouseBox(root, rx, PERGOLA_Y1 - 0.15, PERGOLA_H - 0.04, rx + 0.05, PERGOLA_Y2 + 0.04, PERGOLA_H + 0.08, matBlackMetal);
-}
+addHouseBox(root, 0.00, -2.50, -0.18, 6.80, 0.00, -0.06, matDeck, false, true);
+addHouseBox(root, -4.60, -5.20, -0.18, 0.00, -2.50, -0.06, matDeck, false, true);
 const matFoliage = new THREE.MeshStandardMaterial({ color: 0x4d7c3f, roughness: 0.8 });
-// West property boundary hedge right outside PERGOLA_X1 (~X = -7.65 m)
-for (let b = 0; b < 18; b++) {
-  const bx = PERGOLA_X1 - 0.30 + (b % 3) * 0.10, by = PERGOLA_Y1 - 0.20 + Math.floor(b / 3) * 0.72;
-  addHouseBox(root, bx, by, -0.25, bx + 0.06, by + 0.06, 1.85 + (b % 3) * 0.20, matFoliage);
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), matFoliage);
-  crown.position.set(bx, 1.75 + (b % 3) * 0.18, -by);
-  root.add(crown);
-}
-// Soft green garden hedge / foliage visible outside the North 180x50 cm bathroom clerestory window (at distance)
 for (let nb = 0; nb < 8; nb++) {
-  const nx = -4.3 + nb * 0.45;
+  const nx = -4.5 + nb * 0.55;
   const bush = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), matFoliage);
-  bush.position.set(nx, 1.55 + (nb % 2) * 0.18, -12.1);
+  bush.position.set(nx, 1.55 + (nb % 2) * 0.18, -11.9);
   root.add(bush);
 }
 
-// 2. Floors: Oak in Master Bedroom, Sluss, Open Corridor & Kontor; 60x60 Limestone in Spa & Laundry (extended to -4.635 for 5m toggle)
-addHouseBox(root, -4.635, YS_IN, -0.05, 0.00, 4.73, 0.00, matOakFloor, false, true);
-addHouseBox(root, 0.00, 3.23, -0.05, 6.95, 4.45, 0.00, matOakFloor, false, true);
+// 2. Floors: Oak in Master Bedroom, Sluss, Corridor & Kontor; 60x60 Limestone in Dedicated Laundry & Pure Spa
+addHouseBox(root, XW_IN, YS_IN, -0.05, XE_MAIN, 2.30, 0.00, matOakFloor, false, true);
+addHouseBox(root, -1.25, 2.30, -0.05, XE_MAIN, 4.45, 0.00, matOakFloor, false, true);
+addHouseBox(root, XE_MAIN, 3.23, -0.05, 6.95, 4.45, 0.00, matOakFloor, false, true);
 addHouseBox(root, 0.25, 4.57, -0.05, 2.62, 7.38, 0.00, createOakFloorPBR(1.5, 1.8), false, true);
-const matSpaFloor = createLimestoneTilePBR(2.2, 2.2);
-addHouseBox(root, -4.635, 4.95, -0.05, 0.00, YN_IN, 0.00, matSpaFloor, false, true);
+addHouseBox(root, XW_IN, 2.30, -0.05, -1.37, 4.45, 0.00, matSpaFloor, false, true);
+addHouseBox(root, XW_IN, 4.60, -0.05, XE_MAIN, YN_IN, 0.00, matSpaFloor, false, true);
 
-// 3. Preserved 1957 Red-Brick Feature Wall in Dry Master Bedroom & Sluss (Y=0.00..4.95);
-//    East Spa Bathroom Wall (Y=4.95..7.53) gets continuous BBV waterproofing + 60x60 Limestone Tile!
-const matBrickSouth = createBrickPBR(2.2, 2.2);
-const matBrickSluss = createBrickPBR(0.6, 1.5);
-const matWallTile = createLimestoneTilePBR(2.0, 1.2);
-addHouseBox(root, 0.00, 0.00, 0.00, 0.25, 3.35, 4.25, matBrickSouth);
-addHouseBox(root, 0.00, 3.35, 2.15, 0.25, 4.35, 4.25, createBrickPBR(0.7, 1.3));
-addHouseBox(root, 0.00, 4.35, 0.00, 0.25, 4.95, 2.65, matBrickSluss);
-addHouseBox(root, 0.00, 4.95, 0.00, 0.25, 7.53, 2.65, matPlaster);
-addHouseBox(root, -0.025, 4.95, 0.00, 0.005, 7.53, 2.50, matWallTile);
+// 3. Retained Load-Bearing 1957 Insulated Timber Stud Partition (X = +0.10..+0.25 m, 150 mm finished; outer brick veneer REMOVED!)
+//    Acoustic gypsum on Master/Sluss side (Y=0.365..4.60); plywood + BBV Zone 1 wet-room board + 60x60 limestone tile on Pure Spa side (Y=4.60..7.165)
+addHouseBox(root, 0.10, 0.00, 0.00, 0.25, 3.35, 3.60, matAcousticWall);
+addHouseBox(root, 0.10, 3.35, 2.15, 0.25, 4.35, 3.60, matAcousticWall);
+addHouseBox(root, 0.10, 4.35, 0.00, 0.25, 7.53, 2.65, matAcousticWall);
+addHouseBox(root, 0.075, 4.60, 0.00, 0.105, YN_IN, 2.50, matWallTile);
 
-// Variant Bundles (4.35 m Default vs. 5.00 m Wide Side-by-Side)
-const bundle435 = new THREE.Group();
-const bundle500 = new THREE.Group();
-bundle500.visible = false;
-root.add(bundle435);
-root.add(bundle500);
-let isWideMode = false;
+// 4. Monolithic 365 mm Ytong Exterior Shell + Corner Thermal-Bridge Fixes
+// West windowless REI 60 Ytong wall
+addHouseBox(root, -5.00, -2.50, 0.00, XW_IN, 7.53, 2.65, matPlaster);
+// Flush-North tie-in extended to X=+0.10 (Y=7.165..7.53), split around standard 18x12 north window (X=-3.45..-1.65, Z=1.00..2.20)
+addHouseBox(root, XW_IN, YN_IN, 0.00, -3.45, 7.53, 2.65, matPlaster);
+addHouseBox(root, -1.65, YN_IN, 0.00, XE_MAIN, 7.53, 2.65, matPlaster);
+addHouseBox(root, -3.45, YN_IN, 0.00, -1.65, 7.53, 1.00, matPlaster);
+addHouseBox(root, -3.45, YN_IN, 2.20, -1.65, 7.53, 2.65, matPlaster);
+addHouseBox(root, -3.45, 7.30, 1.00, -1.65, 7.40, 1.05, matAppliance);
+addHouseBox(root, -3.45, 7.30, 2.15, -1.65, 7.40, 2.20, matAppliance);
+addHouseBox(root, -3.45, 7.30, 1.05, -3.40, 7.40, 2.15, matAppliance);
+addHouseBox(root, -1.70, 7.30, 1.05, -1.65, 7.40, 2.15, matAppliance);
+addHouseBox(root, -2.57, 7.30, 1.05, -2.53, 7.40, 2.15, matAppliance);
+addHouseBox(root, -3.45, YN_IN - 0.01, 0.985, -1.65, 7.32, 1.005, matCeramic);
+addHouseBox(root, -3.40, 7.34, 1.05, -2.57, 7.36, 2.15, matGlass, false, false);
+addHouseBox(root, -2.53, 7.34, 1.05, -1.70, 7.36, 2.15, matGlass, false, false);
 
-// 4. Monolithic 365 mm Ytong Exterior Shell (4.35 m bundle)
-addHouseBox(bundle435, -4.35, 0.00, 0.00, XW_IN, 9.33, 2.65, matPlaster); // West 365 mm REI 60 Ytong wall
-addHouseBox(root, XE_PROT_IN, 7.53, 0.00, 0.00, YN_IN, 2.65, matPlaster); // East north-protrusion 365 mm Ytong wall
+// South Courtyard Wall (Y=-2.50..-2.135): 2.10 m Lift-and-Slide (-4.20..-2.10) + 0.80 m Dreh-Kipp (-2.10..-1.30)
+addHouseBox(root, XW_IN, -2.50, 0.00, -4.20, YS_IN, 2.65, matPlaster);
+addHouseBox(root, -1.30, -2.50, 0.00, 0.00,  YS_IN, 2.65, matPlaster);
+addHouseBox(root, -4.20, -2.50, 2.20, -1.30, YS_IN, 2.65, matPlaster);
+addHouseBox(root, -2.10, -2.50, 0.00, -1.30, YS_IN, 0.85, matPlaster);
+addHouseBox(root, -2.10, -2.34, 0.84, -1.30, YS_IN + 0.02, 0.87, matOakJoinery);
 
-// North 365 mm Ytong wall split around High 180 x 50 cm Clerestory Window (4.35 m)
-addHouseBox(bundle435, XW_IN, YN_IN, 0.00, -3.85, 9.33, 2.65, matPlaster);
-addHouseBox(bundle435, -2.05, YN_IN, 0.00, 0.00,  9.33, 2.65, matPlaster);
-addHouseBox(bundle435, -3.85, YN_IN, 0.00, -2.05, 9.33, 1.85, matPlaster);
-addHouseBox(bundle435, -3.85, YN_IN, 2.35, -2.05, 9.33, 2.65, matPlaster);
-addHouseBox(bundle435, -3.85, 9.10, 1.85, -2.05, 9.20, 1.90, matAppliance);
-addHouseBox(bundle435, -3.85, 9.10, 2.30, -2.05, 9.20, 2.35, matAppliance);
-addHouseBox(bundle435, -3.85, 9.10, 1.90, -3.80, 9.20, 2.30, matAppliance);
-addHouseBox(bundle435, -2.10, 9.10, 1.90, -2.05, 9.20, 2.30, matAppliance);
-addHouseBox(bundle435, -3.85, YN_IN - 0.01, 1.835, -2.05, 9.12, 1.855, matCeramic);
-addHouseBox(bundle435, -3.80, 9.14, 1.90, -2.10, 9.16, 2.30, matGlass, false, false);
+// 2.10 m Lift-and-Slide Patio Door
+addHouseBox(root, -4.20, -2.37, 0.00, -2.10, -2.21, 0.04, matBlackMetal);
+addHouseBox(root, -4.20, -2.37, 2.15, -2.10, -2.21, 2.20, matBlackMetal);
+addHouseBox(root, -4.20, -2.37, 0.04, -4.15, -2.27, 2.15, matBlackMetal);
+addHouseBox(root, -2.15, -2.37, 0.00, -2.08, -2.21, 2.20, matBlackMetal);
+addHouseBox(root, -3.18, -2.37, 0.04, -3.13, -2.33, 2.15, matBlackMetal);
+addHouseBox(root, -4.15, -2.355, 0.05, -3.18, -2.34, 2.14, matGlass, false, false);
 
-// South 365 mm Ytong wall (4.35 m): 2.10 m Lift-and-Slide + 0.80 m Dreh-Kipp
-addHouseBox(bundle435, XW_IN, 0.00, 0.00, -3.62, YS_IN, 2.65, matPlaster);
-addHouseBox(bundle435, -0.72, 0.00, 0.00, 0.00,  YS_IN, 2.65, matPlaster);
-addHouseBox(bundle435, -3.62, 0.00, 2.20, -0.72, YS_IN, 2.65, matPlaster);
-addHouseBox(bundle435, -1.52, 0.00, 0.00, -0.72, YS_IN, 0.85, matPlaster);
-addHouseBox(bundle435, -1.52, 0.16, 0.84, -0.72, YS_IN + 0.02, 0.87, matOakJoinery);
+const patioSliderLeaf = new THREE.Group();
+root.add(patioSliderLeaf);
+addHouseBox(patioSliderLeaf, -3.15, -2.27, 0.04, -3.08, -2.22, 2.15, matSliderFrame);
+addHouseBox(patioSliderLeaf, -2.21, -2.27, 0.04, -2.14, -2.22, 2.15, matSliderFrame);
+addHouseBox(patioSliderLeaf, -3.15, -2.27, 0.04, -2.14, -2.22, 0.11, matSliderFrame);
+addHouseBox(patioSliderLeaf, -3.15, -2.27, 2.08, -2.14, -2.22, 2.15, matSliderFrame);
+addHouseBox(patioSliderLeaf, -3.08, -2.26, 0.11, -3.06, -2.23, 2.08, matSliderTrim);
+addHouseBox(patioSliderLeaf, -2.23, -2.26, 0.11, -2.21, -2.23, 2.08, matSliderTrim);
+addHouseBox(patioSliderLeaf, -3.06, -2.25, 0.11, -2.23, -2.24, 2.08, matSliderGlass, false, false);
+addHouseBox(patioSliderLeaf, -2.27, -2.22, 0.86, -2.23, -2.18, 1.34, matBrass);
 
-// 2.10 m Lift-and-Slide Door Frame + Offset Interior Track (Y=0.22..0.29) + Fixed West Pane + High-Contrast Sliding East Leaf
-addHouseBox(bundle435, -3.62, 0.13, 0.00, -1.52, 0.29, 0.04, matBlackMetal);
-addHouseBox(bundle435, -3.62, 0.13, 2.15, -1.52, 0.29, 2.20, matBlackMetal);
-addHouseBox(bundle435, -3.62, 0.13, 0.04, -3.57, 0.23, 2.15, matBlackMetal);
-addHouseBox(bundle435, -1.57, 0.13, 0.00, -1.50, 0.29, 2.20, matBlackMetal);
-addHouseBox(bundle435, -2.60, 0.13, 0.04, -2.55, 0.17, 2.15, matBlackMetal);
-addHouseBox(bundle435, -3.57, 0.145, 0.05, -2.60, 0.16, 2.14, matGlass, false, false);
-
-const patioSliderLeaf435 = new THREE.Group();
-bundle435.add(patioSliderLeaf435);
-addHouseBox(patioSliderLeaf435, -2.57, 0.23, 0.04, -2.50, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf435, -1.63, 0.23, 0.04, -1.56, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf435, -2.57, 0.23, 0.04, -1.56, 0.28, 0.11, matSliderFrame);
-addHouseBox(patioSliderLeaf435, -2.57, 0.23, 2.08, -1.56, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf435, -2.50, 0.24, 0.11, -2.48, 0.27, 2.08, matSliderTrim);
-addHouseBox(patioSliderLeaf435, -1.65, 0.24, 0.11, -1.63, 0.27, 2.08, matSliderTrim);
-addHouseBox(patioSliderLeaf435, -2.48, 0.25, 0.11, -1.65, 0.26, 2.08, matSliderGlass, false, false);
-addHouseBox(patioSliderLeaf435, -1.69, 0.28, 0.86, -1.65, 0.32, 1.34, matBrass);
-
-// 0.80 m Dreh-Kipp Window (4.35 m)
-addHouseBox(bundle435, -1.52, 0.13, 0.85, -0.72, 0.23, 0.90, matBlackMetal);
-addHouseBox(bundle435, -1.52, 0.13, 2.15, -0.72, 0.23, 2.20, matBlackMetal);
-addHouseBox(bundle435, -0.77, 0.13, 0.90, -0.72, 0.23, 2.15, matBlackMetal);
-addHouseBox(bundle435, -1.48, 0.125, 0.90, -0.77, 0.135, 2.15, matInsectMesh, false, false);
+// 0.80 m Dreh-Kipp Window
+addHouseBox(root, -2.10, -2.37, 0.85, -1.30, -2.27, 0.90, matBlackMetal);
+addHouseBox(root, -2.10, -2.37, 2.15, -1.30, -2.27, 2.20, matBlackMetal);
+addHouseBox(root, -1.35, -2.37, 0.90, -1.30, -2.27, 2.15, matBlackMetal);
+addHouseBox(root, -2.06, -2.375, 0.90, -1.35, -2.365, 2.15, matInsectMesh, false, false);
 const dkSash = new THREE.Group();
-dkSash.position.set(-1.125, 0.90, -0.19);
+dkSash.position.set(-1.705, 0.90, 2.31);
 dkSash.rotation.x = -0.075;
-bundle435.add(dkSash);
+root.add(dkSash);
 addHouseBox(dkSash, -0.355, -0.015, 0.00,  0.355, 0.015, 0.045, matBlackMetal);
 addHouseBox(dkSash, -0.355, -0.015, 1.20,  0.355, 0.015, 1.245, matBlackMetal);
 addHouseBox(dkSash, -0.355, -0.015, 0.045,-0.310, 0.015, 1.20,  matBlackMetal);
@@ -522,76 +406,50 @@ addHouseBox(dkSash,  0.310, -0.015, 0.045, 0.355, 0.015, 1.20,  matBlackMetal);
 addHouseBox(dkSash, -0.310, -0.005, 0.045, 0.310, 0.005, 1.20,  matGlass, false, false);
 addHouseBox(dkSash,  0.320,  0.015, 0.54,  0.340, 0.045, 0.68,  matBrass);
 
-// 4B. 5.00 m Wide Shell (X_west_in = -4.635), 200x50 Clerestory, Centered South Glazing
-const XW_500 = -4.635;
-addHouseBox(bundle500, -5.00, 0.00, 0.00, XW_500, 9.33, 2.65, matPlaster);
-addHouseBox(bundle500, XW_500, YN_IN, 0.00, -4.50, 9.33, 2.65, matPlaster);
-addHouseBox(bundle500, -2.50, YN_IN, 0.00, 0.00,  9.33, 2.65, matPlaster);
-addHouseBox(bundle500, -4.50, YN_IN, 0.00, -2.50, 9.33, 1.85, matPlaster);
-addHouseBox(bundle500, -4.50, YN_IN, 2.35, -2.50, 9.33, 2.65, matPlaster);
-addHouseBox(bundle500, -4.50, 9.10, 1.85, -2.50, 9.20, 1.90, matAppliance);
-addHouseBox(bundle500, -4.50, 9.10, 2.30, -2.50, 9.20, 2.35, matAppliance);
-addHouseBox(bundle500, -4.50, 9.10, 1.90, -4.45, 9.20, 2.30, matAppliance);
-addHouseBox(bundle500, -2.55, 9.10, 1.90, -2.50, 9.20, 2.30, matAppliance);
-addHouseBox(bundle500, -4.50, YN_IN - 0.01, 1.835, -2.50, 9.12, 1.855, matCeramic);
-addHouseBox(bundle500, -4.45, 9.14, 1.90, -2.55, 9.16, 2.30, matGlass, false, false);
+// East Courtyard Ytong Wall (X=-0.365..0.00, Y=-2.135..0.00) with 1.40 m window (Y=-2.00..-0.60, leaving 600 mm corner pier south of Y=0!)
+addHouseBox(root, XE_SOUTH, YS_IN, 0.00, 0.00, -2.00, 2.65, matPlaster);
+addHouseBox(root, XE_SOUTH, -0.60, 0.00, 0.00,  0.00, 2.65, matPlaster);
+addHouseBox(root, XE_SOUTH, -2.00, 0.00, 0.00, -0.60, 0.85, matPlaster);
+addHouseBox(root, XE_SOUTH, -2.00, 2.20, 0.00, -0.60, 2.65, matPlaster);
+addHouseBox(root, XE_SOUTH - 0.02, -2.00, 0.84, -0.14, -0.60, 0.87, matOakJoinery);
+addHouseBox(root, -0.22, -2.00, 0.85, -0.12, -0.60, 0.90, matBlackMetal);
+addHouseBox(root, -0.22, -2.00, 2.15, -0.12, -0.60, 2.20, matBlackMetal);
+addHouseBox(root, -0.22, -2.00, 0.90, -0.12, -1.95, 2.15, matBlackMetal);
+addHouseBox(root, -0.22, -0.65, 0.90, -0.12, -0.60, 2.15, matBlackMetal);
+addHouseBox(root, -0.22, -1.32, 0.90, -0.12, -1.28, 2.15, matBlackMetal);
+addHouseBox(root, -0.18, -1.95, 0.90, -0.16, -1.32, 2.15, matGlass, false, false);
+addHouseBox(root, -0.18, -1.28, 0.90, -0.16, -0.65, 2.15, matGlass, false, false);
 
-addHouseBox(bundle500, XW_500, 0.00, 0.00, -3.95, YS_IN, 2.65, matPlaster);
-addHouseBox(bundle500, -1.05, 0.00, 0.00, 0.00,  YS_IN, 2.65, matPlaster);
-addHouseBox(bundle500, -3.95, 0.00, 2.20, -1.05, YS_IN, 2.65, matPlaster);
-addHouseBox(bundle500, -1.85, 0.00, 0.00, -1.05, YS_IN, 0.85, matPlaster);
-addHouseBox(bundle500, -1.85, 0.16, 0.84, -1.05, YS_IN + 0.02, 0.87, matOakJoinery);
-addHouseBox(bundle500, -3.95, 0.13, 0.00, -1.85, 0.29, 0.04, matBlackMetal);
-addHouseBox(bundle500, -3.95, 0.13, 2.15, -1.85, 0.29, 2.20, matBlackMetal);
-addHouseBox(bundle500, -3.95, 0.13, 0.04, -3.90, 0.23, 2.15, matBlackMetal);
-addHouseBox(bundle500, -1.90, 0.13, 0.00, -1.83, 0.29, 2.20, matBlackMetal);
-addHouseBox(bundle500, -2.93, 0.13, 0.04, -2.88, 0.17, 2.15, matBlackMetal);
-addHouseBox(bundle500, -3.90, 0.145, 0.05, -2.93, 0.16, 2.14, matGlass, false, false);
+// 365 mm Insulated South Inner L-Corner Return (X=-0.365..+0.10, Y=0.00..0.365 -> 378 mm continuous thermal path!)
+addHouseBox(root, XE_SOUTH, 0.00, 0.00, XE_MAIN, 0.365, 2.65, matPlaster);
 
-const patioSliderLeaf500 = new THREE.Group();
-bundle500.add(patioSliderLeaf500);
-addHouseBox(patioSliderLeaf500, -2.90, 0.23, 0.04, -2.83, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf500, -1.96, 0.23, 0.04, -1.89, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf500, -2.90, 0.23, 0.04, -1.89, 0.28, 0.11, matSliderFrame);
-addHouseBox(patioSliderLeaf500, -2.90, 0.23, 2.08, -1.89, 0.28, 2.15, matSliderFrame);
-addHouseBox(patioSliderLeaf500, -2.83, 0.24, 0.11, -2.81, 0.27, 2.08, matSliderTrim);
-addHouseBox(patioSliderLeaf500, -1.98, 0.24, 0.11, -1.96, 0.27, 2.08, matSliderTrim);
-addHouseBox(patioSliderLeaf500, -2.81, 0.25, 0.11, -1.98, 0.26, 2.08, matSliderGlass, false, false);
-addHouseBox(patioSliderLeaf500, -2.02, 0.28, 0.86, -1.98, 0.32, 1.34, matBrass);
+// 5. Separated 3-Zone Interior Partitions (Extended cleanly to X=+0.10!)
+// Spa / Sluss+Laundry wet wall (Y=4.45..4.60, 9M pocket doorway X=-0.98..-0.08)
+addHouseBox(root, XW_IN, 4.45, 0.00, -0.98, 4.60, 2.55, matPlaster);
+addHouseBox(root, -0.98, 4.45, 2.10, XE_MAIN, 4.60, 2.55, matPlaster);
+addHouseBox(root, -0.08, 4.45, 0.00, XE_MAIN, 4.60, 2.55, matPlaster);
 
-addHouseBox(bundle500, -1.85, 0.13, 0.85, -1.05, 0.23, 0.90, matBlackMetal);
-addHouseBox(bundle500, -1.85, 0.13, 2.15, -1.05, 0.23, 2.20, matBlackMetal);
-addHouseBox(bundle500, -1.10, 0.13, 0.90, -1.05, 0.23, 2.15, matBlackMetal);
-addHouseBox(bundle500, -1.81, 0.125, 0.90, -1.10, 0.135, 2.15, matInsectMesh, false, false);
-const dkSash500 = new THREE.Group();
-dkSash500.position.set(-1.455, 0.90, -0.19);
-dkSash500.rotation.x = -0.075;
-bundle500.add(dkSash500);
-addHouseBox(dkSash500, -0.355, -0.015, 0.00,  0.355, 0.015, 0.045, matBlackMetal);
-addHouseBox(dkSash500, -0.355, -0.015, 1.20,  0.355, 0.015, 1.245, matBlackMetal);
-addHouseBox(dkSash500, -0.355, -0.015, 0.045,-0.310, 0.015, 1.20,  matBlackMetal);
-addHouseBox(dkSash500,  0.310, -0.015, 0.045, 0.355, 0.015, 1.20,  matBlackMetal);
-addHouseBox(dkSash500, -0.310, -0.005, 0.045, 0.310, 0.005, 1.20,  matGlass, false, false);
-addHouseBox(dkSash500,  0.320,  0.015, 0.54,  0.340, 0.045, 0.68,  matBrass);
+// Sluss / Laundry west wall (X=-1.37..-1.25, Y=2.15..4.45, 8M doorway Y=2.92..3.72)
+addHouseBox(root, -1.37, 2.15, 0.00, -1.25, 2.92, 2.55, matPlaster);
+addHouseBox(root, -1.37, 2.92, 2.10, -1.25, 3.72, 2.55, matPlaster);
+addHouseBox(root, -1.37, 3.72, 0.00, -1.25, 4.45, 2.55, matPlaster);
 
-// 5. Continuous Sound-Insulated North Bedroom Wall (Y=4.73..4.95) & Sluss Walls
-addHouseBox(bundle435, XW_IN, 4.73, 0.00, -1.08, 4.95, 2.55, matPlaster);
-addHouseBox(bundle500, XW_500, 4.73, 0.00, -1.08, 4.95, 2.55, matPlaster);
-addHouseBox(root, -1.08, 4.73, 2.10, 0.00,  4.95, 2.55, matPlaster);
-addHouseBox(root, -0.18, 4.73, 0.00, 0.00,  4.95, 2.55, matPlaster);
+// Sluss / Master south wall (Y=2.73..2.85, 9M acoustic doorway X=-0.98..-0.08)
+addHouseBox(root, -1.25, 2.73, 0.00, -0.98, 2.85, 2.55, matPlaster);
+addHouseBox(root, -0.98, 2.73, 2.10, -0.08, 2.85, 2.55, matPlaster);
+addHouseBox(root, -0.08, 2.73, 0.00, XE_MAIN, 2.85, 2.55, matPlaster);
 
-addHouseBox(root, -1.34, 3.20, 0.00, -1.18, 4.73, 2.55, matPlaster);
-addHouseBox(root, -1.34, 3.20, 0.00, -1.08, 3.36, 2.55, matPlaster);
-addHouseBox(root, -0.18, 3.20, 0.00, 0.00,  3.36, 2.55, matPlaster);
-addHouseBox(root, -1.08, 3.20, 2.10, -0.18, 3.36, 2.55, matPlaster);
-// Flat 2.50 m ceilings in Sluss & Spa Bathroom
-addHouseBox(root, -1.34, 3.20, 2.50, 0.00, 4.73, 2.56, matCeiling, false, true);
-addHouseBox(bundle435, XW_IN, 4.95, 2.50, 0.00, YN_IN, 2.58, matCeiling, false, true);
-addHouseBox(bundle500, XW_500, 4.95, 2.50, 0.00, YN_IN, 2.58, matCeiling, false, true);
-// Dry Flush UC-Väst Sub-Panel Door inside Sluss West Wall
-addHouseBox(root, -1.185, 3.82, 1.35, -1.165, 4.28, 1.92, matAppliance);
+// Laundry / Master acoustic wall (X=-4.635..-1.37, Y=2.15..2.30)
+addHouseBox(root, XW_IN, 2.15, 0.00, -1.37, 2.30, 2.55, matPlaster);
 
-// Existing Open Corridor & Kontor Context + AC-2 Recessed 1-Way Ceiling Cassette (X=0.80, Y=3.85, Z=2.30 m)
+// Flat 2.50 m ceilings in Pure Spa, Dedicated Laundry, Sluss & Entry Gallery
+addHouseBox(root, XW_IN, 2.30, 2.50, -1.25, YN_IN, 2.58, matCeiling, false, true);
+addHouseBox(root, -1.25, 2.85, 2.50, XE_MAIN, YN_IN, 2.58, matCeiling, false, true);
+addHouseBox(root, -1.25, 2.15, 2.50, XE_MAIN, 2.73, 2.58, matCeiling, false, true);
+// Dry flush UC-Väst sub-panel door inside Sluss west wall (Y=3.85..4.32)
+addHouseBox(root, -1.255, 3.85, 1.35, -1.235, 4.32, 1.92, matAppliance);
+
+// Existing Open Corridor & Kontor Context + AC-2 Recessed 1-Way Ceiling Cassette
 addHouseBox(root, 0.25, 3.13, 0.00, 5.10, 3.23, 2.30, matPlaster);
 addHouseBox(root, 0.25, 4.45, 0.00, 1.035, 4.57, 2.30, matPlaster);
 addHouseBox(root, 1.835, 4.45, 0.00, 2.62, 4.57, 2.30, matPlaster);
@@ -605,20 +463,13 @@ addHouseBox(root, 1.20, 7.43, 0.80, 2.50, 7.47, 2.20, matGlass, false, false);
 addHouseBox(root, 0.25, 3.23, 2.30, 5.10, 7.38, 2.36, matCeiling, false, true);
 addHouseBox(root, 1.92, 5.30, 0.72, 2.58, 6.70, 0.76, matOakJoinery);
 addHouseBox(root, 2.35, 5.75, 0.82, 2.42, 6.25, 1.16, matBlackMetal);
-
-// AC-2: Recessed 1-Way Ceiling Cassette (Mitsubishi MLZ-KP35VF) at X=0.80, Y=3.85, Z=2.30 m aimed East!
 addHouseBox(root, 0.30, 3.62, 2.282, 1.30, 4.08, 2.302, matAppliance);
 addHouseBox(root, 0.36, 3.68, 2.276, 1.08, 4.02, 2.283, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 }));
-addHouseBox(root, 1.13, 3.67, 2.268, 1.24, 4.03, 2.283, matBlackMetal); // Directional East discharge louver
+addHouseBox(root, 1.13, 3.67, 2.268, 1.24, 4.03, 2.283, matBlackMetal);
 
-// ---------------------------------------------------------------------------
-// Live Switchable Master Bedroom Vaulted Ceilings & Gable Infills (365 mm Ytong)
-// ---------------------------------------------------------------------------
-function buildVaultVariantGroup(xW, zWall, zPeak, hasGlulam) {
-  const g = new THREE.Group();
-  const xE = 0.00, xM = xW / 2.0;
-  const yS = YS_IN, yN = 4.73;
-
+// 6. Open 30.0 deg Glulam Vault Ceiling in Courtyard Master Bedroom (~3.59 m ridge at X=-2.500 m)
+{
+  const zWall = 2.40, zPeak = 3.59, xM = -2.50;
   function makeSlopeQuad(xa, za, xb, zb, ya, yb) {
     const pos = new Float32Array([
       xa, za, -ya,  xb, zb, -ya,  xb, zb, -yb,
@@ -631,224 +482,137 @@ function buildVaultVariantGroup(xW, zWall, zPeak, hasGlulam) {
     m.receiveShadow = true;
     return m;
   }
-  g.add(makeSlopeQuad(xW, zWall, xM, zPeak, yS, yN));
-  g.add(makeSlopeQuad(xM, zPeak, xE, zWall, yS, yN));
-
-  for (const yPlane of [yS, yN]) {
+  root.add(makeSlopeQuad(XW_IN, zWall, xM, zPeak, YS_IN, 2.15));
+  root.add(makeSlopeQuad(xM, zPeak, XE_SOUTH, zWall, YS_IN, 2.15));
+  addHouseBox(root, XE_SOUTH, 0.365, 2.36, XE_MAIN, 2.15, 2.42, matCeiling, false, true);
+  // Gable infills at south (Y=-2.135) & north laundry wall (Y=2.15)
+  for (const yPlane of [YS_IN, 2.15]) {
     const pos = new Float32Array([
-      xW, 2.50, -yPlane,  xE, 2.50, -yPlane,  xM, zPeak, -yPlane,
-      xW, 2.50, -yPlane,  xM, zPeak, -yPlane, xW, zWall, -yPlane,
-      xM, zPeak, -yPlane, xE, 2.50, -yPlane,  xE, zWall, -yPlane,
+      XW_IN, 2.50, -yPlane,  XE_SOUTH, 2.50, -yPlane,  xM, zPeak, -yPlane,
+      XW_IN, 2.50, -yPlane,  xM, zPeak, -yPlane, XW_IN, zWall, -yPlane,
+      xM, zPeak, -yPlane, XE_SOUTH, 2.50, -yPlane, XE_SOUTH, zWall, -yPlane,
     ]);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.computeVertexNormals();
-    g.add(new THREE.Mesh(geo, matPlaster));
+    root.add(new THREE.Mesh(geo, matPlaster));
   }
-  const tFrac = Math.abs((-1.26 - xM) / (xE - xM));
-  const zAtSluss = zPeak - tFrac * (zPeak - zWall);
-  addHouseBox(g, -1.34, 3.20, 2.50, -1.18, 4.73, zAtSluss, matPlaster);
-  addHouseBox(g, -1.34, 3.20, 2.50, 0.00,  3.36, zAtSluss, matPlaster);
-
-  if (hasGlulam) {
-    addHouseBox(g, xM - 0.05, yS, zPeak - 0.22, xM + 0.05, yN, zPeak + 0.02, matOakJoinery);
-  }
-  return g;
+  addHouseBox(root, xM - 0.05, YS_IN, zPeak - 0.22, xM + 0.05, 2.15, zPeak + 0.02, matOakJoinery);
 }
 
-const ceilingGroups = {
-  open45:     buildVaultVariantGroup(XW_IN,  2.40, 4.15, true),
-  scis45:     buildVaultVariantGroup(XW_IN,  2.40, 3.50, false),
-  open30:     buildVaultVariantGroup(XW_IN,  2.40, 3.41, true),
-  open30wide: buildVaultVariantGroup(XW_500, 2.40, 3.59, true),
-};
-Object.values(ceilingGroups).forEach(g => root.add(g));
-ceilingGroups.scis45.visible = false;
-ceilingGroups.open30.visible = false;
-ceilingGroups.open30wide.visible = false;
-
-window.setCeiling = (key) => {
-  isWideMode = (key === 'open30wide');
-  bundle435.visible = !isWideMode;
-  bundle500.visible = isWideMode;
-  for (const [k, g] of Object.entries(ceilingGroups)) g.visible = (k === key);
-  document.querySelectorAll('#ceil-btns button').forEach(b => b.classList.toggle('active', b.dataset.c === key));
-  resolveCircleAABBs();
-};
-
-// ---------------------------------------------------------------------------
-// Furnished Master Bedroom + AC-1 Above Wardrobe (4.35 m vs 5.00 m bundles)
-// ---------------------------------------------------------------------------
-function buildMasterBedroomBundle(parent, xW) {
-  addHouseBox(parent, xW + 0.08, 0.85, 0.002, -1.35, 3.55, 0.014, matRug, false, true);
-  addHouseBox(parent, xW, 1.26, 0.00, xW + 0.11, 3.16, 1.18, matHeadboard);
-  addHouseBox(parent, xW + 0.11, 1.31, 0.04, xW + 2.10, 3.11, 0.30, matOakJoinery);
-  addHouseBox(parent, xW + 0.13, 1.34, 0.30, xW + 2.08, 3.08, 0.54, matAppliance);
-  addHouseBox(parent, xW + 0.60, 1.32, 0.33, xW + 2.10, 3.10, 0.58, matLinenDuvet);
-  for (const [py1, py2] of [[1.42, 2.14], [2.28, 3.00]]) {
-    addHouseBox(parent, xW + 0.16, py1, 0.54, xW + 0.52, py2, 0.70, matAppliance);
-    addHouseBox(parent, xW + 0.42, py1 + 0.05, 0.55, xW + 0.72, py2 - 0.05, 0.69, matHeadboard);
-  }
-  for (const ny of [0.98, 3.44]) {
-    addHouseBox(parent, xW + 0.01, ny - 0.22, 0.36, xW + 0.43, ny + 0.22, 0.50, matOakJoinery);
-    addHouseBox(parent, xW + 0.01, ny - 0.05, 0.95, xW + 0.11, ny + 0.05, 1.18, matBrass);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 12), matEmissiveWarm);
-    globe.position.set(xW + 0.14, 1.10, -ny);
-    parent.add(globe);
-  }
-  addHouseBox(parent, xW, 4.13, 0.00, -1.34, 4.73, 2.38, matSageJoinery);
-  const nMod = xW < -4.4 ? 5 : 4;
-  const wMod = (-1.34 - xW) / nMod;
-  for (let i = 0; i < nMod; i++) {
-    const wx1 = xW + 0.015 + i * wMod, wx2 = wx1 + wMod - 0.025;
-    addHouseBox(parent, wx1, 4.115, 0.04, wx2, 4.13, 2.34, matSageJoinery);
-    addHouseBox(parent, wx2 - 0.06, 4.095, 0.92, wx2 - 0.035, 4.115, 1.32, matOakJoinery);
-  }
-  const xAc = (xW - 1.34) / 2.0;
-  addHouseBox(parent, xAc - 0.40, 4.50, 2.42, xAc + 0.40, 4.73, 2.69, matAppliance);
-  addHouseBox(parent, xAc - 0.36, 4.49, 2.435, xAc + 0.36, 4.505, 2.465, matBlackMetal);
+// 7. Zone 4 — Courtyard Master Bedroom Furniture (King Bed 180x210, Nightstands, 3.265 m Wardrobe + AC-1)
+addHouseBox(root, XW_IN + 0.08, -1.65, 0.002, -1.65, 1.07, 0.014, matRug, false, true);
+addHouseBox(root, XW_IN, -1.21, 0.00, XW_IN + 0.10, 0.63, 1.18, matHeadboard);
+addHouseBox(root, XW_IN + 0.10, -1.19, 0.04, XW_IN + 2.10, 0.61, 0.30, matOakJoinery);
+addHouseBox(root, XW_IN + 0.12, -1.16, 0.30, XW_IN + 2.08, 0.58, 0.54, matAppliance);
+addHouseBox(root, XW_IN + 0.60, -1.18, 0.33, XW_IN + 2.10, 0.60, 0.58, matLinenDuvet);
+for (const [py1, py2] of [[-1.07, -0.35], [-0.23, 0.49]]) {
+  addHouseBox(root, XW_IN + 0.15, py1, 0.54, XW_IN + 0.51, py2, 0.70, matAppliance);
+  addHouseBox(root, XW_IN + 0.41, py1 + 0.05, 0.55, XW_IN + 0.71, py2 - 0.05, 0.69, matHeadboard);
 }
-const matEmissiveWarm = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffb454, emissiveIntensity: 0.4, roughness: 0.3 });
-buildMasterBedroomBundle(bundle435, XW_IN);
-buildMasterBedroomBundle(bundle500, XW_500);
-// Directional TL-MB Dysdon Nozzle Diffuser above Sluss Bedroom Door
-addHouseBox(root, -0.72, 3.17, 2.24, -0.38, 3.20, 2.36, matAppliance);
-
-// ---------------------------------------------------------------------------
-// Redesigned Open-Entry Spa Bathroom & Bifold Laundry (4.35 m Stacked vs 5.00 m Side-by-Side)
-// ---------------------------------------------------------------------------
-// Wet-zone limestone wall tiling (4.35 m + 5.00 m north/west walls)
-addHouseBox(bundle435, XW_IN, 6.90, 0.00, XW_IN + 0.025, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle435, XW_IN, YN_IN - 0.025, 0.00, -3.85, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle435, -2.05, YN_IN - 0.025, 0.00, XE_PROT_IN, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle435, -3.85, YN_IN - 0.025, 0.00, -2.05, YN_IN, 1.85, matWallTile);
-addHouseBox(bundle435, -3.85, YN_IN - 0.025, 2.35, -2.05, YN_IN, 2.50, matWallTile);
-
-addHouseBox(bundle500, XW_500, 6.90, 0.00, XW_500 + 0.025, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle500, XW_500, YN_IN - 0.025, 0.00, -4.50, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle500, -2.50, YN_IN - 0.025, 0.00, XE_PROT_IN, YN_IN, 2.50, matWallTile);
-addHouseBox(bundle500, -4.50, YN_IN - 0.025, 0.00, -2.50, YN_IN, 1.85, matWallTile);
-addHouseBox(bundle500, -4.50, YN_IN - 0.025, 2.35, -2.50, YN_IN, 2.50, matWallTile);
-addHouseBox(root, XE_PROT_IN - 0.025, 7.53, 0.00, XE_PROT_IN, YN_IN, 2.50, matWallTile);
-
-// 1. East Floating 130 cm Ribbed-Oak Double Vanity FLUSH against Preserved 1957 Red-Brick Wall (Y=6.20..7.50, X=-0.50..0.00)
-addHouseBox(root, -0.50, 6.20, 0.26, 0.00, 7.50, 0.82, matOakJoinery);
-addHouseBox(root, -0.52, 6.18, 0.82, 0.00, 7.52, 0.88, matCeramic);
-const matMirror = new THREE.MeshStandardMaterial({ color: 0xd8e6f2, roughness: 0.04, metalness: 0.92 });
-const matMirrorHalo = new THREE.MeshStandardMaterial({ color: 0xfff4d8, emissive: 0xffbe6b, emissiveIntensity: 0.5 });
-for (const vy of [6.52, 7.18]) {
-  addHouseBox(root, -0.14, vy - 0.02, 0.88, -0.10, vy + 0.02, 1.05, matBrass);
-  addHouseBox(root, -0.25, vy - 0.015, 1.02, -0.11, vy + 0.015, 1.05, matBrass);
-  addHouseBox(root, -0.025, vy - 0.26, 1.18, -0.005, vy + 0.26, 2.04, matMirrorHalo, false, false);
-  addHouseBox(root, -0.040, vy - 0.24, 1.20, -0.020, vy + 0.24, 2.02, matMirror, false, false);
+for (const ny of [-1.435, 0.855]) {
+  addHouseBox(root, XW_IN + 0.02, ny - 0.215, 0.36, XW_IN + 0.46, ny + 0.215, 0.52, matOakJoinery);
+  addHouseBox(root, XW_IN + 0.01, ny - 0.05, 0.95, XW_IN + 0.11, ny + 0.05, 1.18, matBrass);
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 12), matEmissiveWarm);
+  globe.position.set(XW_IN + 0.14, 1.10, -ny);
+  root.add(globe);
 }
-
-// 2. NW Corner 170 x 80 cm Bathtub (4.35 m vs 5.00 m)
-function buildTubAndWc(parent, xW) {
-  addHouseBox(parent, xW + 0.035, 8.15, 0.00, xW + 1.735, 8.95, 0.58, matCeramic);
-  addHouseBox(parent, xW + 0.155, 8.25, 0.44, xW + 1.615, 8.85, 0.59, new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.12 }));
-  addHouseBox(parent, xW + 0.865, 8.89, 0.58, xW + 0.905, 8.93, 0.74, matBrass);
-  addHouseBox(parent, xW, 6.95, 0.00, xW + 0.185, 8.10, 1.15, matWallTile);
-  addHouseBox(parent, xW, 6.94, 1.14, xW + 0.195, 8.11, 1.17, matCeramic);
-  addHouseBox(parent, xW + 0.185, 7.21, 0.10, xW + 0.635, 7.59, 0.42, matCeramic);
-  addHouseBox(parent, xW + 0.225, 7.20, 0.42, xW + 0.645, 7.60, 0.45, matCeramic);
-  addHouseBox(parent, xW + 0.180, 7.29, 0.88, xW + 0.200, 7.51, 1.03, matBrass);
+// 3.265 m Built-In Wardrobe Buffer along Laundry Wall (Y=1.55..2.15) + AC-1 above blowing South
+addHouseBox(root, XW_IN, 1.55, 0.00, -1.37, 2.15, 2.38, matSageJoinery);
+const nMod = 5, wMod = (-1.37 - XW_IN) / nMod;
+for (let i = 0; i < nMod; i++) {
+  const wx1 = XW_IN + 0.015 + i * wMod, wx2 = wx1 + wMod - 0.025;
+  addHouseBox(root, wx1, 1.535, 0.04, wx2, 1.55, 2.34, matSageJoinery);
+  addHouseBox(root, wx2 - 0.06, 1.515, 0.92, wx2 - 0.035, 1.535, 1.32, matOakJoinery);
 }
-buildTubAndWc(bundle435, XW_IN);
-buildTubAndWc(bundle500, XW_500);
+const xAc = (XW_IN - 1.37) / 2.0;
+addHouseBox(root, xAc - 0.40, 1.92, 2.42, xAc + 0.40, 2.15, 2.69, matAppliance);
+addHouseBox(root, xAc - 0.36, 1.91, 2.435, xAc + 0.36, 1.925, 2.465, matBlackMetal);
+addHouseBox(root, -0.68, 2.70, 2.24, -0.34, 2.73, 2.36, matAppliance);
 
-// 3. NE Corner Walk-In Rain Shower + Fixed Full-Height Waterproof Partition at Y=7.62 (BBV Zone 1!) + 65W Brass Towel Warmer
-addHouseBox(root, -0.90, 7.60, 0.00, -0.365, 7.65, 2.50, matWallTile);
-addHouseBox(root, -1.37, 8.10, 0.00, -1.34, YN_IN, 2.10, matGlass, false, false);
-addHouseBox(root, -1.38, 8.10, 2.08, -1.33, YN_IN, 2.11, matBrass);
-addHouseBox(root, XE_PROT_IN - 0.06, 8.27, 1.05, XE_PROT_IN - 0.02, 8.33, 2.18, matBrass);
-addHouseBox(root, XE_PROT_IN - 0.42, 8.17, 2.16, XE_PROT_IN - 0.04, 8.43, 2.19, matBrass);
-addHouseBox(root, -1.82, 8.91, 0.78, -1.79, 8.95, 1.75, matBrass);
-addHouseBox(root, -1.65, 8.91, 0.78, -1.62, 8.95, 1.75, matBrass);
-for (let tr = 0; tr < 5; tr++) {
-  addHouseBox(root, -1.82, 8.90, 0.90 + tr * 0.18, -1.62, 8.93, 0.92 + tr * 0.18, matBrass);
-}
-
-// 5. Concealed Bifold Laundry Alcove: 4.35 m Stacked (2.425 m) vs 5.00 m Side-by-Side (3.075 m)
-addHouseBox(root, -1.56, 4.95, 0.00, -1.48, 5.67, 2.50, matPlaster);
-addHouseBox(bundle435, XW_IN, 5.62, 2.18, -1.48, 5.68, 2.50, matPlaster);
-addHouseBox(bundle500, XW_500, 5.62, 2.18, -1.48, 5.68, 2.50, matPlaster);
-
-// 4.35 m Stacked Laundry
-addHouseBox(bundle435, -3.96, 4.98, 0.00, -3.36, 5.58, 1.95, matAppliance);
-addHouseBox(bundle435, -3.76, 5.58, 1.82, -3.56, 5.595, 1.88, matBlackMetal);
-addHouseBox(bundle435, -3.42, 5.58, 0.90, -3.39, 5.61, 1.35, matBlackMetal);
-addHouseBox(bundle435, -3.34, 4.98, 0.00, -2.74, 5.58, 0.85, matAppliance);
-addHouseBox(bundle435, -3.34, 4.98, 0.85, -2.74, 5.60, 0.89, matOakJoinery);
-addHouseBox(bundle435, -3.34, 4.98, 0.89, -2.74, 5.58, 1.74, matAppliance);
-for (const dz of [0.46, 1.34]) {
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.03, 24), matBlackMetal);
-  drum.rotation.x = Math.PI / 2;
-  drum.position.set(-3.04, dz, -5.585);
-  bundle435.add(drum);
-}
-// 5.00 m Side-by-Side Laundry (NO stacking!)
-addHouseBox(bundle500, -4.61, 4.98, 0.00, -4.01, 5.58, 1.95, matAppliance);
-addHouseBox(bundle500, -4.41, 5.58, 1.82, -4.21, 5.595, 1.88, matBlackMetal);
-addHouseBox(bundle500, -4.07, 5.58, 0.90, -4.04, 5.61, 1.35, matBlackMetal);
-addHouseBox(bundle500, -3.99, 4.98, 0.00, -3.39, 5.58, 0.85, matAppliance);
-addHouseBox(bundle500, -3.37, 4.98, 0.00, -2.77, 5.58, 0.85, matAppliance);
-addHouseBox(bundle500, -3.99, 4.96, 0.85, -2.75, 5.61, 0.89, matOakJoinery);
+// 8. Zone 3 — Dedicated Laundry (7.02 m2, X=-4.635..-1.37, Y=2.30..4.45): Shared North Wet Bench (Y=3.80..4.45) + 1.50 m Aisle
+addHouseBox(root, -4.61, 3.85, 0.00, -4.01, 4.45, 1.95, matAppliance); // 60x60 VP-Torkskåp
+addHouseBox(root, -4.41, 3.835, 1.82, -4.21, 3.85, 1.88, matBlackMetal);
+addHouseBox(root, -4.07, 3.82, 0.90, -4.04, 3.85, 1.35, matBlackMetal);
+addHouseBox(root, -3.99, 3.85, 0.00, -3.39, 4.45, 0.85, matAppliance); // TM
+addHouseBox(root, -3.37, 3.85, 0.00, -2.77, 4.45, 0.85, matAppliance); // TT
 for (const dx of [-3.69, -3.07]) {
   const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.03, 24), matBlackMetal);
   drum.rotation.x = Math.PI / 2;
-  drum.position.set(dx, 0.46, -5.585);
-  bundle500.add(drum);
+  drum.position.set(dx, 0.46, -3.845);
+  root.add(drum);
+}
+addHouseBox(root, -2.75, 3.85, 0.00, -1.37, 4.45, 0.85, matSageJoinery); // 1.38 m sink & UFH cabinet
+addHouseBox(root, -2.44, 3.835, 0.08, -1.86, 3.85, 0.68, matAppliance);
+addHouseBox(root, -3.99, 3.80, 0.85, -1.37, 4.45, 0.90, matOakJoinery); // Continuous oak folding counter
+addHouseBox(root, -2.18, 3.92, 0.90, -1.68, 4.32, 0.915, matBlackMetal);
+addHouseBox(root, -1.94, 4.34, 0.90, -1.91, 4.37, 1.15, matBrass);
+addHouseBox(root, -3.99, 4.10, 1.48, -1.37, 4.44, 1.52, matOakJoinery); // Wall shelf
+
+// 9. Zone 2 — Pure Spa (12.1 m2, X=-4.635..+0.10, Y=4.60..7.165, ZERO laundry machines)
+// Wet-zone limestone wall tiling on west & north walls
+addHouseBox(root, XW_IN, 4.60, 0.00, XW_IN + 0.025, YN_IN, 2.50, matWallTile);
+addHouseBox(root, XW_IN, YN_IN - 0.025, 0.00, -3.45, YN_IN, 2.50, matWallTile);
+addHouseBox(root, -1.65, YN_IN - 0.025, 0.00, XE_MAIN, YN_IN, 2.50, matWallTile);
+addHouseBox(root, -3.45, YN_IN - 0.025, 0.00, -1.65, YN_IN, 1.00, matWallTile);
+addHouseBox(root, -3.45, YN_IN - 0.025, 2.20, -1.65, YN_IN, 2.50, matWallTile);
+
+// NW Walk-in Rain Shower (-4.635..-3.635, Y=5.865..7.165) + glass divider at X=-3.635, Y=6.165..7.165
+addHouseBox(root, -3.65, 6.165, 0.00, -3.62, YN_IN, 2.10, matGlass, false, false);
+addHouseBox(root, -3.66, 6.165, 2.08, -3.61, YN_IN, 2.11, matBrass);
+addHouseBox(root, XW_IN + 0.02, 6.48, 1.05, XW_IN + 0.06, 6.54, 2.18, matBrass);
+addHouseBox(root, XW_IN + 0.04, 6.38, 2.16, XW_IN + 0.42, 6.64, 2.19, matBrass);
+
+// North Bathtub 170x80 (-3.55..-1.85, Y=6.365..7.165) centered under 18x12 north window
+addHouseBox(root, -3.55, 6.365, 0.00, -1.85, YN_IN, 0.58, matCeramic);
+addHouseBox(root, -3.43, 6.465, 0.44, -1.97, YN_IN - 0.09, 0.59, new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.12 }));
+addHouseBox(root, -2.72, 7.09, 0.58, -2.68, 7.13, 0.74, matBrass);
+
+// East 130 cm Floating Ribbed-Oak Double Vanity flush on X=+0.10 BBV tiled 1957 timber partition (X=-0.40..+0.10, Y=5.55..6.85)
+addHouseBox(root, -0.40, 5.55, 0.26, XE_MAIN, 6.85, 0.82, matOakJoinery);
+addHouseBox(root, -0.42, 5.53, 0.82, XE_MAIN, 6.87, 0.88, matCeramic);
+const matMirror = new THREE.MeshStandardMaterial({ color: 0xd8e6f2, roughness: 0.04, metalness: 0.92 });
+const matMirrorHalo = new THREE.MeshStandardMaterial({ color: 0xfff4d8, emissive: 0xffbe6b, emissiveIntensity: 0.5 });
+for (const vy of [5.87, 6.53]) {
+  addHouseBox(root, -0.04, vy - 0.02, 0.88, 0.00, vy + 0.02, 1.05, matBrass);
+  addHouseBox(root, -0.15, vy - 0.015, 1.02, -0.01, vy + 0.015, 1.05, matBrass);
+  addHouseBox(root, 0.055, vy - 0.26, 1.18, 0.075, vy + 0.26, 2.04, matMirrorHalo, false, false);
+  addHouseBox(root, 0.040, vy - 0.24, 1.20, 0.060, vy + 0.24, 2.02, matMirror, false, false);
 }
 
-// Shared 1.16 m / 1.20 m Laundry Sink + Oak Folding Counter + Säker Vatten Secondary UFH Cabinet underneath
-addHouseBox(root, -2.72, 4.98, 0.00, -1.57, 5.58, 0.85, matSageJoinery);
-addHouseBox(root, -2.44, 5.58, 0.08, -1.86, 5.595, 0.68, matAppliance);
-addHouseBox(root, -2.73, 4.96, 0.85, -1.56, 5.61, 0.89, matOakJoinery);
-addHouseBox(root, -2.12, 5.08, 0.89, -1.68, 5.48, 0.905, matBlackMetal);
-addHouseBox(root, -1.90, 5.02, 0.89, -1.87, 5.05, 1.14, matBrass);
-addHouseBox(root, -2.72, 4.98, 1.48, -1.57, 5.32, 1.52, matOakJoinery);
+// Private SW Wall-Hung WC on West Ledge (X=-4.635..-4.00, Y=4.75..5.55)
+addHouseBox(root, XW_IN, 4.75, 0.00, XW_IN + 0.185, 5.55, 1.15, matWallTile);
+addHouseBox(root, XW_IN, 4.74, 1.14, XW_IN + 0.195, 5.56, 1.17, matCeramic);
+addHouseBox(root, XW_IN + 0.185, 4.96, 0.10, -4.00, 5.34, 0.42, matCeramic);
+addHouseBox(root, XW_IN + 0.225, 4.95, 0.42, -3.99, 5.35, 0.45, matCeramic);
+addHouseBox(root, XW_IN + 0.180, 5.04, 0.88, XW_IN + 0.200, 5.26, 1.03, matBrass);
 
 // ---------------------------------------------------------------------------
-// Interactive Animated Doors (Bedroom 9M, Bathroom West Pocket 9M, 4-Leaf Bifold Laundry, 2.10m Patio Slider)
+// Interactive Animated Doors (Master 9M, Spa 9M Pocket, Laundry 8M, Patio 2.10m Slider)
 // ---------------------------------------------------------------------------
-const doorState = { bed: true, bath: true, laundry: false, patio: false };
+const doorState = { bed: true, bath: true, laundry: true, patio: false };
 
-// 1. Bedroom 9M Acoustic Door (pivots at X=-0.18, Y=3.28; +PI*0.47 swings South INTO Master Bedroom flush against 1957 brick wall)
+// 1. Master 9M Acoustic Door (pivots at X=-0.08, Y=2.79; swings South against X=+0.10 wall)
 const bedDoorPivot = new THREE.Group();
-bedDoorPivot.position.set(-0.18, 0, -3.28);
+bedDoorPivot.position.set(-0.08, 0, -2.79);
 bedDoorPivot.rotation.y = Math.PI * 0.47;
 root.add(bedDoorPivot);
 addHouseBox(bedDoorPivot, -0.90, -0.02, 0.01, 0.00, 0.02, 2.09, matOakJoinery);
 addHouseBox(bedDoorPivot, -0.82, -0.04, 0.98, -0.74, 0.04, 1.02, matBrass);
 
-// 2. Bathroom 9M West-Sliding Pocket Door (slides along X at Y=4.84)
+// 2. Pure Spa 9M West-Sliding Pocket Door (Y=4.525, X=-0.98..-0.08)
 const bathDoorGroup = new THREE.Group();
 root.add(bathDoorGroup);
-addHouseBox(bathDoorGroup, -1.08, 4.82, 0.01, -0.18, 4.86, 2.09, matOakJoinery);
-addHouseBox(bathDoorGroup, -0.28, 4.80, 0.95, -0.25, 4.88, 1.12, matBrass);
+addHouseBox(bathDoorGroup, -0.98, 4.505, 0.01, -0.08, 4.545, 2.09, matOakJoinery);
+addHouseBox(bathDoorGroup, -0.18, 4.485, 0.95, -0.15, 4.565, 1.12, matBrass);
 
-// 3. Full-Opening 4-Leaf Bifold Doors (Vikdörrar) across X=-3.985..-1.56 (4 x 0.606 m leaves -> 100% clear opening!)
-const leafW = 2.425 / 4; // 0.60625 m
-const bifoldWestRoot = new THREE.Group();
-bifoldWestRoot.position.set(XW_IN + 0.005, 0, -5.65);
-root.add(bifoldWestRoot);
-addHouseBox(bifoldWestRoot, 0.00, -0.015, 0.01, leafW - 0.006, 0.015, 2.17, matLaundryDoor);
-const bifoldWestInner = new THREE.Group();
-bifoldWestInner.position.set(leafW, 0, 0);
-bifoldWestRoot.add(bifoldWestInner);
-addHouseBox(bifoldWestInner, 0.00, -0.015, 0.01, leafW - 0.008, 0.015, 2.17, matLaundryDoor);
-addHouseBox(bifoldWestInner, leafW - 0.06, 0.015, 0.96, leafW - 0.04, 0.035, 1.14, matBrass);
-
-const bifoldEastRoot = new THREE.Group();
-bifoldEastRoot.position.set(-1.565, 0, -5.65);
-root.add(bifoldEastRoot);
-addHouseBox(bifoldEastRoot, -(leafW - 0.006), -0.015, 0.01, 0.00, 0.015, 2.17, matLaundryDoor);
-const bifoldEastInner = new THREE.Group();
-bifoldEastInner.position.set(-leafW, 0, 0);
-bifoldEastRoot.add(bifoldEastInner);
-addHouseBox(bifoldEastInner, -(leafW - 0.008), -0.015, 0.01, 0.00, 0.015, 2.17, matLaundryDoor);
-addHouseBox(bifoldEastInner, -(leafW - 0.06), 0.015, 0.96, -(leafW - 0.04), 0.035, 1.14, matBrass);
+// 3. Dedicated Laundry 8M Door (pivots at X=-1.37, Y=2.92; swings West into 1.50 m aisle)
+const laundryDoorPivot = new THREE.Group();
+laundryDoorPivot.position.set(-1.37, 0, -2.92);
+laundryDoorPivot.rotation.y = Math.PI * 0.47;
+root.add(laundryDoorPivot);
+addHouseBox(laundryDoorPivot, -0.02, 0.00, 0.01, 0.02, 0.80, 2.09, matOakJoinery);
+addHouseBox(laundryDoorPivot, -0.04, 0.68, 0.98, 0.04, 0.74, 1.02, matBrass);
 
 window.toggleDoor = (which) => {
   doorState[which] = !doorState[which];
@@ -856,27 +620,26 @@ window.toggleDoor = (which) => {
   const bBath = document.getElementById('btn-d-bath');
   const bLaun = document.getElementById('btn-d-laun');
   const bPatio = document.getElementById('btn-d-patio');
-  bBed.textContent = `🚪 Sovrumsdörr 9M: ${doorState.bed ? 'Öppen' : 'Stängd'}`;
+  bBed.textContent = `🚪 Sovrumsdörr 9M (Akustik): ${doorState.bed ? 'Öppen' : 'Stängd'}`;
   bBed.classList.toggle('open', doorState.bed);
-  bBath.textContent = `🚪 Badrum Skjutdörr 9M (Väst): ${doorState.bath ? 'Öppen' : 'Stängd'}`;
+  bBath.textContent = `🚪 Pure Spa Skjutdörr 9M (Väst): ${doorState.bath ? 'Öppen' : 'Stängd'}`;
   bBath.classList.toggle('open', doorState.bath);
-  bLaun.textContent = `🧺 Vikdörrar Tvätt (TS + TM/TT + Vask): ${doorState.laundry ? 'Öppen' : 'Stängd'}`;
+  bLaun.textContent = `🧺 Tvättstugedörr 8M: ${doorState.laundry ? 'Öppen' : 'Stängd'}`;
   bLaun.classList.toggle('open', doorState.laundry);
   bPatio.textContent = `🌿 Lyft-Skjutdörr Syd (2,10 m): ${doorState.patio ? 'Öppen' : 'Stängd'}`;
   bPatio.classList.toggle('open', doorState.patio);
-  // Immediately resolve collision in case a door was closed near the camera
   resolveCircleAABBs();
 };
 
 // ---------------------------------------------------------------------------
-// Day (incl. North Clerestory Daylight!) vs. Cozy Evening (E-101) Lighting
+// Day vs. Cozy Evening (E-101) Lighting
 // ---------------------------------------------------------------------------
 const hemiLight = new THREE.HemisphereLight(0xf0f8ff, 0xb8a88e, 1.15);
 scene.add(hemiLight);
 
 const sunLight = new THREE.DirectionalLight(0xfff6e0, 2.35);
 sunLight.position.set(-7.5, 9.5, 11.0);
-sunLight.target.position.set(-2.0, 0.0, -2.2);
+sunLight.target.position.set(-2.0, 0.0, 0.5);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.near = 1;
@@ -889,12 +652,12 @@ sunLight.shadow.bias = -0.0005;
 scene.add(sunLight);
 scene.add(sunLight.target);
 
-// Dedicated Northern Sky Daylight streaming through the 180x50 cm Bathroom Clerestory Window over the Bathtub!
-const northClerestoryDaylight = new THREE.SpotLight(0xe4f1ff, 3.2, 8.5, Math.PI * 0.42, 0.55, 1.3);
-northClerestoryDaylight.position.set(-2.95, 2.55, -10.1);
-northClerestoryDaylight.target.position.set(-2.65, 0.45, -7.2);
-scene.add(northClerestoryDaylight);
-scene.add(northClerestoryDaylight.target);
+// Northern sky daylight streaming through the 18x12 Spa window over the Bathtub
+const northSpaDaylight = new THREE.SpotLight(0xe4f1ff, 3.2, 8.5, Math.PI * 0.42, 0.55, 1.3);
+northSpaDaylight.position.set(-2.55, 2.45, -8.8);
+northSpaDaylight.target.position.set(-2.55, 0.45, -5.8);
+scene.add(northSpaDaylight);
+scene.add(northSpaDaylight.target);
 
 const eveningLights = [];
 function addWarmPoint(x, y, z, color, intensity, dist) {
@@ -904,41 +667,39 @@ function addWarmPoint(x, y, z, color, intensity, dist) {
   eveningLights.push({ light: l, maxI: intensity });
   return l;
 }
-// L-BRICK: 2700K ceiling grazer washing preserved 1957 red-brick feature wall
-addWarmPoint(-0.22, 1.00, 2.35, 0xffb35c, 1.45, 4.2);
-addWarmPoint(-0.22, 2.45, 2.35, 0xffb35c, 1.45, 4.2);
-// Bedside reading sconces
-addWarmPoint(-3.80, 0.98, 1.12, 0xffaa4c, 0.95, 3.2);
-addWarmPoint(-3.80, 3.44, 1.12, 0xffaa4c, 0.95, 3.2);
-// L-SPA-LED & Spots (130 cm Brick Vanity Halo, NW Tub Cove, NE Shower & Ø2000 Center)
-addWarmPoint(-0.35, 6.85, 1.65, 0xffc67a, 1.35, 4.2);
-addWarmPoint(-3.10, 8.08, 0.35, 0xffaa4c, 0.85, 3.2);
-addWarmPoint(-0.86, 8.30, 2.42, 0xffe4b8, 1.15, 4.2);
-addWarmPoint(-2.28, 6.72, 2.42, 0xffe4b8, 1.25, 4.8);
-addWarmPoint(-2.75, 5.30, 1.85, 0xffe8c2, 0.95, 3.0);
-// L-NIGHT-COR: 5% warm 2200K toe-kick night-path in Sluss & Open Corridor
-addWarmPoint(-0.60, 4.00, 0.25, 0xff9d3b, 0.55, 2.8);
-addWarmPoint(1.50, 3.45, 0.22, 0xff9d3b, 0.65, 3.8);
-addWarmPoint(-2.15, -0.45, 2.15, 0xffb866, 1.10, 5.5);
+// L-EAST-WALL: 2700K ceiling grazer washing acoustic gypsum on retained 1957 timber partition
+addWarmPoint(-0.12, 1.00, 2.32, 0xffb35c, 1.40, 4.2);
+addWarmPoint(-0.12, 2.15, 2.32, 0xffb35c, 1.40, 4.2);
+// Bedside sconces
+addWarmPoint(-4.45, -1.43, 1.12, 0xffaa4c, 0.95, 3.2);
+addWarmPoint(-4.45,  0.85, 1.12, 0xffaa4c, 0.95, 3.2);
+// Pure Spa & Dedicated Laundry lighting
+addWarmPoint(-0.25, 6.20, 1.65, 0xffc67a, 1.35, 4.2);
+addWarmPoint(-2.70, 6.20, 0.35, 0xffaa4c, 0.85, 3.2);
+addWarmPoint(-4.10, 6.50, 2.42, 0xffe4b8, 1.15, 4.2);
+addWarmPoint(-2.20, 5.75, 2.42, 0xffe4b8, 1.25, 4.8);
+addWarmPoint(-2.90, 3.25, 2.38, 0xffe8c2, 1.15, 4.0);
+// Sluss & Corridor night-path
+addWarmPoint(-0.55, 3.65, 0.25, 0xff9d3b, 0.60, 2.8);
+addWarmPoint( 1.50, 3.45, 0.22, 0xff9d3b, 0.65, 3.8);
 
 const matLedStrip = new THREE.MeshBasicMaterial({ color: 0xffc470 });
 const ledMeshes = [
-  addHouseBox(root, -0.20, 0.45, 2.42, -0.16, 3.10, 2.44, matLedStrip, false, false),
-  addHouseBox(root, -0.48, 6.20, 0.24, -0.45, 7.50, 0.26, matLedStrip, false, false),
-  addHouseBox(root, -3.93, 8.13, 0.02, -2.27, 8.15, 0.04, matLedStrip, false, false),
-  addHouseBox(root, -0.95, 3.23, 0.02, 4.80,  3.25, 0.04, matLedStrip, false, false),
+  addHouseBox(root, -0.08, 0.55, 2.38, -0.04, 2.65, 2.40, matLedStrip, false, false),
+  addHouseBox(root, -0.38, 5.55, 0.24, -0.35, 6.85, 0.26, matLedStrip, false, false),
+  addHouseBox(root, -3.53, 6.34, 0.02, -1.87, 6.36, 0.04, matLedStrip, false, false),
+  addHouseBox(root, -0.85, 3.23, 0.02,  4.80, 3.25, 0.04, matLedStrip, false, false),
 ];
 
 window.setLighting = (mode) => {
   const isEve = (mode === 'evening');
   document.getElementById('btn-day').classList.toggle('active', !isEve);
   document.getElementById('btn-eve').classList.toggle('active', isEve);
-
   scene.background.setHex(isEve ? 0x0b1326 : 0xcce4fa);
   scene.fog.color.setHex(isEve ? 0x0b1326 : 0xcce4fa);
   hemiLight.intensity = isEve ? 0.16 : 1.18;
   sunLight.intensity = isEve ? 0.04 : 2.35;
-  northClerestoryDaylight.intensity = isEve ? 0.08 : 3.20;
+  northSpaDaylight.intensity = isEve ? 0.08 : 3.20;
   matEmissiveWarm.emissiveIntensity = isEve ? 1.8 : 0.25;
   matMirrorHalo.emissiveIntensity = isEve ? 2.0 : 0.35;
   ledMeshes.forEach(m => m.visible = isEve);
@@ -947,52 +708,44 @@ window.setLighting = (mode) => {
 setLighting('day');
 
 // ---------------------------------------------------------------------------
-// Explicit Solid AABB Obstacle Array + Iterative Circle-vs-AABB Sliding Collision
+// Explicit Solid AABB Colliders + Iterative Circle-vs-AABB Sliding Collision
 // ---------------------------------------------------------------------------
 const STATIC_COLLIDERS = [
-  // 1. 365 mm Monolithic Ytong Exterior Walls
-  { x1: -4.60, y1: -0.20, x2: XW_IN, y2: 9.50, tag: 'ext_west' },
-  { x1: -4.60, y1: YN_IN, x2: 0.25,  y2: 9.50, tag: 'ext_north' },
-  { x1: XE_PROT_IN, y1: 7.53, x2: 0.30, y2: 9.50, tag: 'ext_east_n' },
-  // South wall piers + fixed W slider pane (-3.62..-2.57) + E dreh-kipp spandrel (-1.52..0.00); clear slider opening = -2.57..-1.52 (1.05 m!)
-  { x1: -4.60, y1: -0.05, x2: -2.57, y2: YS_IN, tag: 'ext_south_w' },
-  { x1: -1.52, y1: -0.05, x2: 0.00,  y2: YS_IN, tag: 'ext_south_e' },
-  // Outdoor Pergola Terrace Perimeter Guard (matches resolved pergola bounds to west boundary hedge)
-  { x1: PERGOLA_X1 - 0.35, y1: PERGOLA_Y1 - 0.25, x2: PERGOLA_X1 + 0.08, y2: 0.15,             tag: 'pergola_w' },
-  { x1: PERGOLA_X1 - 0.35, y1: PERGOLA_Y1 - 0.25, x2: 0.45,              y2: PERGOLA_Y1 + 0.12, tag: 'pergola_s' },
-  { x1: 0.12,              y1: PERGOLA_Y1 - 0.25, x2: 0.45,              y2: 0.00,              tag: 'pergola_e' },
-  { x1: PERGOLA_X1 - 0.35, y1: -0.05,             x2: -4.35,             y2: 0.35,              tag: 'pergola_n_w' },
-
-  // 2. Preserved 1957 Red-Brick Wall (X=0.00..0.25, doorway Y=3.35..4.35 = 1.00 m clear)
-  { x1: 0.00, y1: -0.05, x2: 0.25, y2: 3.35, tag: 'brick_s' },
-  { x1: 0.00, y1: 4.35,  x2: 0.25, y2: 7.53, tag: 'brick_n' },
-
-  // 3. North Bedroom Acoustic Wall (Y=4.73..4.95, 9M pocket doorway X=-1.08..-0.18 = 0.90 m clear)
-  { x1: XW_IN, y1: 4.73, x2: -1.08, y2: 4.95, tag: 'bath_wall_w' },
-  { x1: -0.18, y1: 4.73, x2: 0.00,  y2: 4.95, tag: 'bath_wall_e' },
-
-  // 4. Sluss Vestibule Walls (9M bedroom doorway X=-1.08..-0.18 = 0.90 m clear)
-  { x1: -1.34, y1: 3.20, x2: -1.18, y2: 4.73, tag: 'vest_w' },
-  { x1: -1.34, y1: 3.20, x2: -1.08, y2: 3.36, tag: 'vest_sw' },
-  { x1: -0.18, y1: 3.20, x2: 0.00,  y2: 3.36, tag: 'vest_se' },
-
-  // 5. Master Bedroom Furniture (King bed, nightstands, 2.645 x 0.60 m wardrobe)
-  { x1: XW_IN, y1: 1.31, x2: XW_IN + 2.10, y2: 3.11, tag: 'king_bed' },
-  { x1: XW_IN, y1: 0.76, x2: XW_IN + 0.44, y2: 1.20, tag: 'nightstand_s' },
-  { x1: XW_IN, y1: 3.22, x2: XW_IN + 0.44, y2: 3.66, tag: 'nightstand_n' },
-  { x1: XW_IN, y1: 4.13, x2: -1.34,        y2: 4.73, tag: 'wardrobe' },
-
-  // 6. Redesigned Spa Bathroom & Laundry Fixtures (+ Fixed Y=7.62 Shower Partition)
-  { x1: XW_IN, y1: 4.95, x2: -1.56, y2: 5.66, tag: 'laundry_alcove' },
-  { x1: -1.56, y1: 4.95, x2: -1.48, y2: 5.67, tag: 'laundry_cheek' },
-  { x1: -0.50, y1: 6.20, x2: 0.00,  y2: 7.50, tag: 'double_vanity' },
-  { x1: XW_IN, y1: 6.95, x2: -3.80, y2: 8.10, tag: 'wc_ledge' },
-  { x1: -3.80, y1: 7.21, x2: -3.35, y2: 7.59, tag: 'wc_bowl' },
-  { x1: XW_IN, y1: 8.15, x2: -2.25, y2: YN_IN, tag: 'bathtub' },
-  { x1: -0.92, y1: 7.58, x2: -0.36, y2: 7.67, tag: 'shower_partition_s' },
-  { x1: -1.38, y1: 8.10, x2: -1.33, y2: YN_IN, tag: 'shower_glass' },
-
-  // 7. Existing Open Corridor & Kontor Context (8M Kontor doorway X=1.035..1.835 = 0.80 m clear)
+  // Exterior 365 mm Ytong shell + corner return
+  { x1: -5.20, y1: -2.70, x2: XW_IN, y2: 7.80, tag: 'ext_west' },
+  { x1: -5.20, y1: YN_IN, x2: 0.25,  y2: 7.80, tag: 'ext_north' },
+  { x1: -5.20, y1: -2.55, x2: -3.15, y2: YS_IN, tag: 'ext_south_w' },
+  { x1: -2.10, y1: -2.55, x2: 0.05,  y2: YS_IN, tag: 'ext_south_e' },
+  { x1: XE_SOUTH, y1: -2.55, x2: 0.05, y2: 0.00, tag: 'ext_east_s' },
+  { x1: XE_SOUTH, y1: 0.00,  x2: XE_MAIN, y2: 0.365, tag: 'ext_south_corner_return' },
+  // Outdoor courtyard patio bounds
+  { x1: -5.00, y1: -5.20, x2: -4.60, y2: -2.40, tag: 'deck_w' },
+  { x1: -5.00, y1: -5.20, x2:  0.20, y2: -4.90, tag: 'deck_s' },
+  { x1:  0.00, y1: -5.20, x2:  0.25, y2: -2.40, tag: 'deck_e' },
+  // Retained 1957 timber stud partition (X=+0.10..+0.25, corridor doorway Y=3.35..4.35)
+  { x1: 0.10, y1: 0.00, x2: 0.25, y2: 3.35, tag: 'timber1957_s' },
+  { x1: 0.10, y1: 4.35, x2: 0.25, y2: 7.53, tag: 'timber1957_n' },
+  // Interior partitions
+  { x1: XW_IN, y1: 4.45, x2: -0.98, y2: 4.60, tag: 'spa_wall_w' },
+  { x1: -0.08, y1: 4.45, x2: XE_MAIN, y2: 4.60, tag: 'spa_wall_e' },
+  { x1: -1.37, y1: 2.15, x2: -1.25, y2: 2.92, tag: 'sluss_w_s' },
+  { x1: -1.37, y1: 3.72, x2: -1.25, y2: 4.45, tag: 'sluss_w_n' },
+  { x1: -1.25, y1: 2.73, x2: -0.98, y2: 2.85, tag: 'sluss_s_w' },
+  { x1: -0.08, y1: 2.73, x2: XE_MAIN, y2: 2.85, tag: 'sluss_s_e' },
+  { x1: XW_IN, y1: 2.15, x2: -1.37, y2: 2.30, tag: 'laundry_south' },
+  // Master Bedroom furniture
+  { x1: XW_IN, y1: -1.19, x2: XW_IN + 2.10, y2: 0.61, tag: 'king_bed' },
+  { x1: XW_IN, y1: -1.65, x2: XW_IN + 0.46, y2: -1.22, tag: 'ns_s' },
+  { x1: XW_IN, y1:  0.64, x2: XW_IN + 0.46, y2:  1.07, tag: 'ns_n' },
+  { x1: XW_IN, y1:  1.55, x2: -1.37,        y2:  2.15, tag: 'wardrobe' },
+  // Dedicated Laundry north bench
+  { x1: XW_IN, y1: 3.80, x2: -1.37, y2: 4.45, tag: 'laundry_bench' },
+  // Pure Spa fixtures
+  { x1: -3.66, y1: 6.165, x2: -3.61, y2: YN_IN, tag: 'shower_glass' },
+  { x1: -3.55, y1: 6.365, x2: -1.85, y2: YN_IN, tag: 'bathtub' },
+  { x1: -0.42, y1: 5.53,  x2: XE_MAIN, y2: 6.87, tag: 'vanity' },
+  { x1: XW_IN, y1: 4.75,  x2: -4.00, y2: 5.55, tag: 'wc' },
+  // Open Corridor & Kontor
   { x1: 0.25,  y1: 3.05, x2: 5.15,  y2: 3.23, tag: 'allrum_n' },
   { x1: 4.85,  y1: 3.05, x2: 5.15,  y2: 4.60, tag: 'corridor_e_cap' },
   { x1: 0.25,  y1: 4.45, x2: 1.035, y2: 4.63, tag: 'kontor_sw' },
@@ -1002,37 +755,21 @@ const STATIC_COLLIDERS = [
   { x1: 0.25,  y1: 7.38, x2: 5.15,  y2: 7.60, tag: 'kontor_n' },
 ];
 
-const COLLIDERS_500 = STATIC_COLLIDERS.map(b => {
-  if (b.tag === 'ext_west') return { ...b, x1: -5.20, x2: XW_500 };
-  if (b.tag === 'ext_south_w') return { ...b, x1: -5.20, x2: -2.90 };
-  if (b.tag === 'ext_south_e') return { ...b, x1: -1.85 };
-  if (b.tag === 'king_bed') return { ...b, x1: XW_500, x2: XW_500 + 2.10 };
-  if (b.tag === 'nightstand_s' || b.tag === 'nightstand_n') return { ...b, x1: XW_500, x2: XW_500 + 0.44 };
-  if (b.tag === 'wardrobe' || b.tag === 'laundry_alcove') return { ...b, x1: XW_500 };
-  if (b.tag === 'wc_ledge') return { ...b, x1: XW_500, x2: XW_500 + 0.185 };
-  if (b.tag === 'wc_bowl') return { ...b, x1: XW_500 + 0.185, x2: XW_500 + 0.635 };
-  if (b.tag === 'bathtub') return { ...b, x1: XW_500, x2: XW_500 + 1.735 };
-  return b;
-});
-
 function getActiveColliders() {
-  const list = (isWideMode ? COLLIDERS_500 : STATIC_COLLIDERS).slice();
+  const list = STATIC_COLLIDERS.slice();
   if (!doorState.bed) {
-    list.push({ x1: -1.08, y1: 3.22, x2: -0.18, y2: 3.34, tag: 'door_bed_closed' });
+    list.push({ x1: -0.98, y1: 2.74, x2: -0.08, y2: 2.84, tag: 'door_bed_closed' });
   } else {
-    list.push({ x1: -0.22, y1: 2.38, x2: 0.00, y2: 3.20, tag: 'door_bed_leaf_open' });
+    list.push({ x1: -0.12, y1: 1.85, x2: 0.08, y2: 2.73, tag: 'door_bed_open' });
   }
   if (!doorState.bath) {
-    list.push({ x1: -1.08, y1: 4.78, x2: -0.18, y2: 4.90, tag: 'door_bath_closed' });
+    list.push({ x1: -0.98, y1: 4.47, x2: -0.08, y2: 4.58, tag: 'door_bath_closed' });
+  }
+  if (!doorState.laundry) {
+    list.push({ x1: -1.36, y1: 2.92, x2: -1.26, y2: 3.72, tag: 'door_laundry_closed' });
   }
   if (!doorState.patio) {
-    list.push(isWideMode
-      ? { x1: -2.90, y1: 0.10, x2: -1.85, y2: 0.28, tag: 'door_patio_closed' }
-      : { x1: -2.57, y1: 0.10, x2: -1.52, y2: 0.28, tag: 'door_patio_closed' });
-  }
-  if (doorState.laundry) {
-    list.push({ x1: (isWideMode ? XW_500 : XW_IN), y1: 5.65, x2: (isWideMode ? -4.50 : -3.86), y2: 6.26, tag: 'bifold_w_open' });
-    list.push({ x1: -1.68, y1: 5.65, x2: -1.52, y2: 6.26, tag: 'bifold_e_open' });
+    list.push({ x1: -3.15, y1: -2.40, x2: -2.10, y2: -2.20, tag: 'door_patio_closed' });
   }
   return list;
 }
@@ -1048,33 +785,28 @@ function minDistToAABBs(hx, hy, colliders) {
   return minD;
 }
 
-// ---------------------------------------------------------------------------
-// 9 Verified Teleport Viewpoints (Every Point Strictly > 0.30 m From Any AABB in BOTH 4.35 m & 5.00 m!)
-// ---------------------------------------------------------------------------
+// 8 Verified Teleport Viewpoints (Every Point Strictly > 0.30 m From Any Obstacle AABB!)
 const VIEWPOINTS = {
-  bedside:    { hx: -0.95, hy: 2.21, yaw:  1.52, pitch: -0.02 },
-  brick:      { hx: -2.20, hy: 0.85, yaw: -0.95, pitch:  0.14 },
-  pergola:    { hx: -2.10, hy: 0.88, yaw:  3.14, pitch: -0.04 },
-  sluss:      { hx: -0.59, hy: 4.04, yaw:  2.45, pitch: -0.04 },
-  spa_entry:  { hx: -0.78, hy: 5.45, yaw:  0.38, pitch:  0.04 },
-  spa_center: { hx: -2.15, hy: 6.65, yaw: -0.45, pitch: -0.03 },
-  spa_tub:    { hx: -2.05, hy: 7.35, yaw:  0.32, pitch:  0.02 },
-  laundry:    { hx: -2.55, hy: 6.85, yaw:  3.08, pitch: -0.08, openLaundry: true },
-  corridor:   { hx:  2.15, hy: 3.84, yaw:  1.57, pitch:  0.03 },
+  master_bed:   { hx: -1.35, hy: -0.30, yaw:  1.57, pitch: -0.04 },
+  master_east:  { hx: -2.05, hy: -1.45, yaw: -0.95, pitch:  0.08 },
+  master_south: { hx: -2.35, hy:  0.95, yaw:  3.00, pitch: -0.04 },
+  sluss:        { hx: -0.58, hy:  3.65, yaw:  2.35, pitch: -0.04 },
+  laundry:      { hx: -2.85, hy:  3.05, yaw:  0.15, pitch: -0.08 },
+  spa_entry:    { hx: -1.25, hy:  5.45, yaw: -0.75, pitch:  0.00 },
+  spa_tub:      { hx: -2.30, hy:  5.45, yaw:  0.35, pitch:  0.00 },
+  corridor:     { hx:  2.15, hy:  3.84, yaw:  1.57, pitch:  0.03 },
 };
 
-// Startup QA Self-Check: assert all viewpoints > 0.30 m from any obstacle AABB in BOTH widths
 for (const [vid, vpObj] of Object.entries(VIEWPOINTS)) {
-  const d435 = minDistToAABBs(vpObj.hx, vpObj.hy, STATIC_COLLIDERS);
-  const d500 = minDistToAABBs(vpObj.hx, vpObj.hy, COLLIDERS_500);
-  console.assert(d435 > 0.30 && d500 > 0.30, `Viewpoint ${vid} clearance 4.35=${d435.toFixed(3)} / 5.00=${d500.toFixed(3)} <= 0.30 m!`);
+  const d = minDistToAABBs(vpObj.hx, vpObj.hy, STATIC_COLLIDERS);
+  console.assert(d > 0.30, `Viewpoint ${vid} clearance ${d.toFixed(3)} <= 0.30 m!`);
 }
 
-let posHX = -2.20, posHY = 0.85, camYaw = -0.95, camPitch = 0.12;
+let posHX = -2.05, posHY = -1.45, camYaw = -0.95, camPitch = 0.08;
 
 function resolveCircleAABBs() {
-  posHX = Math.max(PERGOLA_X1 + 0.05, Math.min(4.82, posHX));
-  posHY = Math.max(PERGOLA_Y1 + 0.08, Math.min(8.92, posHY));
+  posHX = Math.max(-4.90, Math.min(4.82, posHX));
+  posHY = Math.max(-4.85, Math.min(7.10, posHY));
   const colliders = getActiveColliders();
   for (let iter = 0; iter < 5; iter++) {
     for (const b of colliders) {
@@ -1107,34 +839,28 @@ function moveAndSlide(dxH, dyH) {
   const steps = Math.max(1, Math.ceil(totalDist / 0.05));
   const sx = dxH / steps, sy = dyH / steps;
   for (let s = 0; s < steps; s++) {
-    posHX += sx;
-    posHY += sy;
+    posHX += sx; posHY += sy;
     resolveCircleAABBs();
   }
 }
 
 function detectRoomName(hx, hy) {
-  if (hy < 0.22) return 'Uteplats & Pergola (Syd)';
+  if (hy < -2.25) return 'Sydgård / Uteplats';
   if (hx > 0.20 && hy > 4.50) return 'Kontor (6,7 m²)';
-  if (hx > 0.15) return 'Öppen Korridor (1,18 m · AC-2)';
-  if (hy > 4.85) return isWideMode ? 'Spa-Badrum & Sid-vid-sid Tvätt (18,1 m²)' : 'Spa-Badrum & Vikdörrstvätt (15,4 m²)';
-  if (hx > -1.25 && hy > 3.28) return 'Sluss / Passage (1,6 m²)';
-  return isWideMode ? 'Master Sovrum (16,2 m² · 5,00 m Ytong)' : 'Master Sovrum (13,8 m² · 365mm Ytong)';
+  if (hx > 0.18) return 'Öppen Korridor (1,18 m · AC-2)';
+  if (hy > 4.55) return 'Pure Spa (12,1 m² · 18×12 fönster)';
+  if (hx < -1.30 && hy > 2.25) return 'Tvättstuga (7,0 m² · 1,50 m gång)';
+  if (hx > -1.30 && hy > 2.80) return 'Sluss (2,2 m²)';
+  return 'Master Sovrum (18,4 m² · 30° limtränock)';
 }
 
-// ---------------------------------------------------------------------------
-// Bulletproof Input Handling — Zero Stuck Movement Guarantee!
-// ---------------------------------------------------------------------------
 const keys = {};
 const padState = { fwd: false, back: false, left: false, right: false };
 let dragging = false, lastX = 0, lastY = 0;
 
 function clearAllMovement() {
   for (const k of Object.keys(keys)) keys[k] = false;
-  padState.fwd = false;
-  padState.back = false;
-  padState.left = false;
-  padState.right = false;
+  padState.fwd = padState.back = padState.left = padState.right = false;
   dragging = false;
 }
 
@@ -1142,37 +868,23 @@ window.teleport = (id) => {
   clearAllMovement();
   const v = VIEWPOINTS[id];
   if (!v) return;
-  if (v.openLaundry && !doorState.laundry) toggleDoor('laundry');
-  if (v.openPatio && !doorState.patio) toggleDoor('patio');
   posHX = v.hx; posHY = v.hy; camYaw = v.yaw; camPitch = v.pitch;
   resolveCircleAABBs();
 };
-
-window.stopAndReset = () => {
-  clearAllMovement();
-  teleport('brick');
-};
+window.stopAndReset = () => { clearAllMovement(); teleport('master_east'); };
 
 const MOVE_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
-
 window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (MOVE_CODES.has(e.code)) {
     e.preventDefault();
-    if (document.activeElement && document.activeElement.blur && document.activeElement !== document.body) {
-      document.activeElement.blur();
-    }
+    if (document.activeElement && document.activeElement.blur && document.activeElement !== document.body) document.activeElement.blur();
     keys[e.code] = true;
   } else if (e.code === 'KeyR') {
-    e.preventDefault();
-    stopAndReset();
+    e.preventDefault(); stopAndReset();
   }
 }, { passive: false });
-
-window.addEventListener('keyup', e => {
-  keys[e.code] = false;
-});
-
+window.addEventListener('keyup', e => { keys[e.code] = false; });
 window.addEventListener('blur', clearAllMovement);
 document.addEventListener('visibilitychange', clearAllMovement);
 window.addEventListener('pointerup', clearAllMovement);
@@ -1181,11 +893,7 @@ window.addEventListener('contextmenu', clearAllMovement);
 
 document.querySelectorAll('#walk-pad button').forEach(btn => {
   const k = btn.dataset.mv;
-  btn.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    padState[k] = true;
-  });
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); padState[k] = true; });
   btn.addEventListener('pointerup', () => { padState[k] = false; });
   btn.addEventListener('pointercancel', () => { padState[k] = false; });
   btn.addEventListener('pointerleave', () => { padState[k] = false; });
@@ -1193,9 +901,7 @@ document.querySelectorAll('#walk-pad button').forEach(btn => {
 
 const dom = renderer.domElement;
 dom.addEventListener('pointerdown', e => {
-  dragging = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
   try { dom.setPointerCapture(e.pointerId); } catch (_) {}
 });
 dom.addEventListener('pointermove', e => {
@@ -1205,51 +911,34 @@ dom.addEventListener('pointermove', e => {
   camYaw -= dx * 0.0042;
   camPitch = Math.max(-1.15, Math.min(1.22, camPitch - dy * 0.0042));
 });
-
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// ---------------------------------------------------------------------------
-// Main Animation Loop
-// ---------------------------------------------------------------------------
 let prevT = performance.now();
 function tick(now) {
   const dt = Math.min(0.05, (now - prevT) / 1000);
   prevT = now;
 
-  // Smooth door animations (+Math.PI*0.47 swings bedroom 9M door South INTO Master Bedroom flush against 1957 brick wall)
   const targetBedRot = doorState.bed ? Math.PI * 0.47 : 0.0;
   bedDoorPivot.rotation.y += (targetBedRot - bedDoorPivot.rotation.y) * Math.min(1, dt * 8);
 
   const targetBathX = doorState.bath ? -0.84 : 0.0;
   bathDoorGroup.position.x += (targetBathX - bathDoorGroup.position.x) * Math.min(1, dt * 8);
 
-  // Full-opening 4-leaf Bifold Laundry Doors (fold flat against X=-3.96 and X=-1.58!)
-  const targetBWRoot = doorState.laundry ? Math.PI * 0.48 : 0.0;
-  const targetBWInner = doorState.laundry ? -Math.PI * 0.96 : 0.0;
-  bifoldWestRoot.rotation.y += (targetBWRoot - bifoldWestRoot.rotation.y) * Math.min(1, dt * 7);
-  bifoldWestInner.rotation.y += (targetBWInner - bifoldWestInner.rotation.y) * Math.min(1, dt * 7);
+  const targetLaunRot = doorState.laundry ? Math.PI * 0.47 : 0.0;
+  laundryDoorPivot.rotation.y += (targetLaunRot - laundryDoorPivot.rotation.y) * Math.min(1, dt * 8);
 
-  const targetBERoot = doorState.laundry ? -Math.PI * 0.48 : 0.0;
-  const targetBEInner = doorState.laundry ? Math.PI * 0.96 : 0.0;
-  bifoldEastRoot.rotation.y += (targetBERoot - bifoldEastRoot.rotation.y) * Math.min(1, dt * 7);
-  bifoldEastInner.rotation.y += (targetBEInner - bifoldEastInner.rotation.y) * Math.min(1, dt * 7);
-
-  // 2.10 m South Lift-and-Slide Door Leaf (full -1.00 m slide on proud interior track)
   const targetPatioX = doorState.patio ? -1.00 : 0.0;
-  patioSliderLeaf435.position.x += (targetPatioX - patioSliderLeaf435.position.x) * Math.min(1, dt * 6);
-  patioSliderLeaf500.position.x += (targetPatioX - patioSliderLeaf500.position.x) * Math.min(1, dt * 6);
+  patioSliderLeaf.position.x += (targetPatioX - patioSliderLeaf.position.x) * Math.min(1, dt * 6);
 
-  // Walking velocity -> Circle-vs-AABB slide
   let fwd = 0, str = 0;
   if (keys['KeyW'] || keys['ArrowUp'] || padState.fwd) fwd += 1;
   if (keys['KeyS'] || keys['ArrowDown'] || padState.back) fwd -= 1;
   if (keys['KeyD'] || keys['ArrowRight'] || padState.right) str += 1;
   if (keys['KeyA'] || keys['ArrowLeft'] || padState.left) str -= 1;
-
   if (fwd !== 0 || str !== 0) {
     const len = Math.hypot(fwd, str);
     fwd /= len; str /= len;
@@ -1258,11 +947,9 @@ function tick(now) {
     const rHX =  Math.cos(camYaw), rHY = Math.sin(camYaw);
     moveAndSlide((fHX * fwd + rHX * str) * speed, (fHY * fwd + rHY * str) * speed);
   }
-
   camera.position.set(posHX, EYE_Y, -posHY);
   camera.rotation.y = camYaw;
   camera.rotation.x = camPitch;
-
   document.getElementById('lbl-room').textContent = detectRoomName(posHX, posHY);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
